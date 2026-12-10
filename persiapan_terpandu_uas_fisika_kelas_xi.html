@@ -1,0 +1,2671 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persiapan Terpandu UAS Fisika Kelas XI — Semester Ganjil</title>
+  <!-- KaTeX CDN untuk render rumus fisika yang tajam dan responsif -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #1e40af;
+      --primary-light: #dbeafe;
+      --primary-hover: #1d4ed8;
+      --accent: #0d9488;
+      --accent-light: #ccfbf1;
+      --warn: #d97706;
+      --warn-light: #fef3c7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 64px;
+    }
+
+    /* Header & Top Bar */
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #0d9488 100%);
+      color: white;
+      padding: 24px 20px;
+      box-shadow: 0 4px 20px rgba(30, 58, 138, 0.2);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .header-title h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .header-title p {
+      font-size: 0.9rem;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+    .overall-progress-card {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      min-width: 260px;
+    }
+    .overall-progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: #4ade80;
+      width: 0%;
+      transition: width 0.4s ease;
+      border-radius: 999px;
+    }
+
+    /* Navigation Tabs */
+    .nav-wrapper {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .nav-tabs {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      gap: 4px;
+      padding: 0 16px;
+    }
+    .nav-tab {
+      background: none;
+      border: none;
+      padding: 14px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-tab:hover { color: var(--primary); background: var(--surface-alt); }
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Utilities */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .section-title { font-size: 1.25rem; font-weight: 700; color: var(--text); }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .badge-tp { background: var(--primary-light); color: var(--primary); }
+    .badge-pg { background: #e0e7ff; color: #3730a3; }
+    .badge-pgk { background: #fae8ff; color: #86198f; }
+    .badge-bs { background: #ffedd5; color: #9a3412; }
+    .badge-mudah { background: var(--success-light); color: var(--success); }
+    .badge-sedang { background: var(--warn-light); color: var(--warn); }
+    .badge-sulit { background: var(--danger-light); color: var(--danger); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: white; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--surface-alt); border-color: #cbd5e1; }
+    .btn-accent { background: var(--accent); color: white; }
+    .btn-accent:hover { background: #0f766e; }
+    .btn-danger { background: var(--danger-light); color: var(--danger); border-color: #fecaca; }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
+
+    /* Custom Toast & Confirm Modal (Anti alert/confirm bawaan browser) */
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      z-index: 100;
+      display: none;
+      max-width: 340px;
+      animation: fadeIn 0.2s ease;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 110;
+      padding: 16px;
+    }
+    .modal-box {
+      background: white;
+      border-radius: 14px;
+      padding: 22px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    /* TAB 1: KISI-KISI & CHECKLIST */
+    .tp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .tp-stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .tp-stat-card h4 { font-size: 0.9rem; color: var(--primary); margin-bottom: 4px; }
+    .tp-stat-card p { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px; min-height: 36px; }
+    .mini-bar-bg { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .mini-bar-fill { height: 100%; background: var(--primary); transition: width 0.3s; }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: white;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .kisi-table-wrap { overflow-x: auto; }
+    table.kisi-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    table.kisi-table th, table.kisi-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    table.kisi-table th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+    }
+    table.kisi-table tr:hover { background: #f8fafc; }
+    .status-select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      min-width: 155px;
+    }
+    .status-0 { background: #f1f5f9; color: #475569; }
+    .status-1 { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+    .status-2 { background: #dcfce7; color: #15803d; border-color: #86efac; }
+
+    /* TAB 2: MODUL BELAJAR */
+    .topic-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .topic-pill {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .topic-pill.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(30, 64, 175, 0.2);
+    }
+
+    .module-block {
+      border-left: 4px solid var(--primary);
+      padding-left: 16px;
+      margin-bottom: 24px;
+    }
+    .module-block.concept { border-left-color: var(--primary); }
+    .module-block.formula { border-left-color: var(--accent); }
+    .module-block.example { border-left-color: var(--warn); }
+    .module-block.summary { border-left-color: var(--success); }
+
+    .module-block h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .formula-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .formula-math {
+      font-size: 1.05rem;
+      padding: 6px 0;
+      overflow-x: auto;
+    }
+    .trap-alert {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: #92400e;
+      margin-top: 8px;
+    }
+
+    .example-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .example-steps {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+      display: none;
+    }
+    .example-steps.open { display: block; }
+    .step-row { margin-bottom: 8px; font-size: 0.93rem; }
+    .step-label { font-weight: 700; color: var(--primary); }
+
+    .summary-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .summary-box ul { padding-left: 20px; }
+    .summary-box li { margin-bottom: 6px; }
+
+    /* TAB 3: LATIHAN SOAL */
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .quiz-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select.control-select {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      background: white;
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .q-text {
+      font-size: 1.02rem;
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
+    /* Wadah Diagram / Ilustrasi SVG pada Soal */
+    .q-diagram-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .q-diagram-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .q-diagram-stage {
+      width: 100%;
+      max-height: 240px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px;
+      overflow: auto;
+      transition: max-height 0.25s ease;
+    }
+    .q-diagram-stage.expanded {
+      max-height: 440px;
+    }
+    .q-diagram-stage.hidden-img {
+      display: none;
+    }
+    .q-diagram-stage svg {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      max-height: 215px;
+      display: block;
+    }
+    .q-diagram-stage.expanded svg {
+      max-height: 410px;
+    }
+    .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: white;
+    }
+    .option-item:hover { border-color: var(--primary); background: #f8fafc; }
+    .option-item.selected { border-color: var(--primary); background: var(--primary-light); }
+    .option-item.correct { border-color: var(--success); background: var(--success-light); }
+    .option-item.wrong { border-color: var(--danger); background: var(--danger-light); }
+
+    /* Benar-Salah table inside question */
+    .bs-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+    .bs-table th, .bs-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      font-size: 0.93rem;
+    }
+    .bs-table th { background: var(--surface-alt); text-align: center; }
+    .bs-radio-cell { text-align: center; width: 90px; }
+
+    .hint-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: #1e3a8a;
+      display: none;
+    }
+    .explanation-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 16px;
+      display: none;
+    }
+
+    /* TAB 4: FOKUS UJIAN & KESIAPAN */
+    .timer-display {
+      font-size: 2.5rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      text-align: center;
+      margin: 12px 0;
+    }
+    .readiness-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .header-title h1 { font-size: 1.25rem; }
+      .overall-progress-card { width: 100%; }
+      .nav-tab { padding: 12px 12px; font-size: 0.88rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-title">
+      <h1>Persiapan Terpandu UAS Fisika Kelas XI</h1>
+      <p>SMAS St. Fransiskus Xaverius Ruteng • Kurikulum Merdeka (40 Indikator Kisi-Kisi Lengkap)</p>
+    </div>
+    <div class="overall-progress-card">
+      <div class="overall-progress-label">
+        <span>Kesiapan Kisi-Kisi</span>
+        <span id="overall-percent-text">0% (0/40)</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="overall-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="nav-wrapper">
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('tab-kisi', this)">1. Peta Kisi-Kisi & Checklist</button>
+    <button class="nav-tab" onclick="switchTab('tab-modul', this)">2. Modul Belajar Terpandu</button>
+    <button class="nav-tab" onclick="switchTab('tab-latihan', this)">3. Latihan Soal & Pembahasan</button>
+    <button class="nav-tab" onclick="switchTab('tab-fokus', this)">4. Mode Fokus & Cek Kesiapan</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ==================== TAB 1: PETA KISI-KISI ==================== -->
+  <div id="tab-kisi" class="tab-panel active">
+    <div class="tp-grid" id="tp-summary-cards"></div>
+
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Checklist 40 Butir Kisi-Kisi UAS</h2>
+          <p style="font-size:0.88rem; color:var(--text-muted);">Ubah status setiap indikator secara bertahap agar tidak ada satu pun soal yang terlewat.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="openResetModal()">Reset Progres</button>
+      </div>
+
+      <div class="filter-bar">
+        <span style="font-size:0.85rem; font-weight:700; color:var(--text-muted);">Filter Status:</span>
+        <button class="filter-btn active" onclick="setKisiFilter('all', this)">Semua (40)</button>
+        <button class="filter-btn" onclick="setKisiFilter('unfinished', this)">Belum Selesai</button>
+        <button class="filter-btn" onclick="setKisiFilter('done', this)">Sudah Latihan</button>
+        <select id="filter-tp-select" class="control-select" onchange="renderKisiTable()" style="margin-left:auto;">
+          <option value="all">Semua TP / Bab</option>
+          <option value="1">TP 1: Hukum Newton (Dinamika Partikel)</option>
+          <option value="2">TP 2: Dinamika Rotasi & Kesetimbangan</option>
+          <option value="3">TP 3: Fluida Statis & Dinamis</option>
+          <option value="4">TP 4: Gelombang Mekanik</option>
+          <option value="5">TP 5: Gelombang Bunyi</option>
+        </select>
+      </div>
+
+      <div class="kisi-table-wrap">
+        <table class="kisi-table">
+          <thead>
+            <tr>
+              <th style="width:55px;">No</th>
+              <th>TP & Materi Pokok</th>
+              <th>Indikator Soal & Konteks Stimulus</th>
+              <th style="width:120px;">Bentuk / Level</th>
+              <th style="width:175px;">Status Belajar</th>
+              <th style="width:110px;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="kisi-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: MODUL BELAJAR ==================== -->
+  <div id="tab-modul" class="tab-panel">
+    <div class="topic-selector" id="topic-pills"></div>
+    <div class="card" id="module-content-area"></div>
+  </div>
+
+  <!-- ==================== TAB 3: LATIHAN SOAL ==================== -->
+  <div id="tab-latihan" class="tab-panel">
+    <div class="quiz-controls">
+      <div class="quiz-filters">
+        <select id="quiz-tp-filter" class="control-select" onchange="applyQuizFilter()">
+          <option value="all">Semua TP (40 Soal Lengkap)</option>
+          <option value="1">TP 1: Dinamika Partikel (No. 1–3, 25)</option>
+          <option value="2">TP 2: Dinamika Rotasi & Kesetimbangan (No. 4–11, 26–27, 33–34)</option>
+          <option value="3">TP 3: Fluida Statis & Dinamis (No. 12–20, 28–29, 35–37)</option>
+          <option value="4">TP 4: Gelombang Mekanik (No. 21–23, 30, 38)</option>
+          <option value="5">TP 5: Gelombang Bunyi (No. 24, 31–32, 39–40)</option>
+        </select>
+        <select id="quiz-type-filter" class="control-select" onchange="applyQuizFilter()">
+          <option value="all">Semua Bentuk (PG, PGK, BS)</option>
+          <option value="PG">Pilihan Ganda (No. 1–24)</option>
+          <option value="PGK">Pilihan Ganda Kompleks (No. 25–32)</option>
+          <option value="BS">Benar–Salah (No. 33–40)</option>
+        </select>
+        <button class="btn btn-outline btn-sm" id="btn-wrong-only" onclick="toggleWrongOnly()">Mode Ulangi Soal Salah (<span id="wrong-count-badge">0</span>)</button>
+      </div>
+      <div style="font-size:0.9rem; font-weight:700; color:var(--primary);" id="quiz-score-summary">
+        Benar: 0 | Dijawab: 0 / 40
+      </div>
+    </div>
+
+    <div id="quiz-container"></div>
+  </div>
+
+  <!-- ==================== TAB 4: MODE FOKUS & KESIAPAN ==================== -->
+  <div id="tab-fokus" class="tab-panel">
+    <div class="readiness-grid">
+      <div class="card">
+        <h2 class="section-title">Timer Fokus Belajar & Simulasi</h2>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;">Gunakan sesi fokus 25 menit (Pomodoro) atau simulasi UAS 90 menit.</p>
+        <div class="timer-display" id="timer-display">25:00</div>
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:12px;">
+          <button class="btn btn-primary" onclick="startTimer()">Mulai</button>
+          <button class="btn btn-outline" onclick="pauseTimer()">Jeda</button>
+          <button class="btn btn-outline" onclick="resetTimer(25)">Reset 25m</button>
+          <button class="btn btn-accent" onclick="resetTimer(90)">Simulasi UAS 90m</button>
+        </div>
+        <p id="timer-status" style="text-align:center; font-size:0.85rem; color:var(--text-muted);">Siap memulai sesi belajar terarah.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Analisis Kesiapan & Rekomendasi</h2>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;">Berdasarkan progres checklist dan akurasi latihan soalmu.</p>
+        <div id="readiness-report" style="margin-top:14px;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Prioritas Indikator yang Perlu Dikuasai</h2>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">Daftar indikator berstatus <em>Belum Dipelajari</em> atau soal yang pernah dijawab salah.</p>
+      <div id="priority-list"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Notifikasi Toast -->
+<div id="toast-banner" class="toast-banner"></div>
+
+<!-- Modal Konfirmasi Reset -->
+<div id="reset-modal" class="modal-backdrop">
+  <div class="modal-box">
+    <h3 style="font-size:1.1rem; margin-bottom:8px;">Konfirmasi Reset Progres</h3>
+    <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;">Apakah kamu yakin ingin menghapus seluruh status checklist dan riwayat skor latihan soal?</p>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn btn-outline btn-sm" onclick="closeResetModal()">Batal</button>
+      <button class="btn btn-danger btn-sm" onclick="confirmResetProgress()">Ya, Reset Semua</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// UTILITY NOTIFIKASI (PENGGANTI ALERT/CONFIRM)
+// ============================================================================
+let toastTimeout = null;
+function showToast(msg) {
+  const el = document.getElementById("toast-banner");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => {
+    el.style.display = "none";
+  }, 3200);
+}
+
+function openResetModal() {
+  document.getElementById("reset-modal").style.display = "flex";
+}
+
+function closeResetModal() {
+  document.getElementById("reset-modal").style.display = "none";
+}
+
+function confirmResetProgress() {
+  appState.kisiStatus = {};
+  appState.quizResults = {};
+  saveState();
+  renderKisiTable();
+  renderQuizList();
+  renderReadinessDashboard();
+  closeResetModal();
+  showToast("Seluruh progres belajar berhasil direset.");
+}
+
+// ============================================================================
+// DATA 40 INDIKATOR KISI-KISI LENGKAP (100% SESUAI DOKUMEN)
+// ============================================================================
+const KISI_DATA = [
+  { no: 1, tp: 1, materi: "Dinamika Partikel", indikator: "Menjelaskan peristiwa penumpang terdorong ke depan berdasarkan Hukum I Newton", stimulus: "Bus Trans Flores mengerem mendadak", bentuk: "PG", level: "C2", sulit: "Mudah" },
+  { no: 2, tp: 1, materi: "Dinamika Partikel", indikator: "Menghitung percepatan benda pada bidang datar kasar (Hukum II Newton)", stimulus: "Peti sayur di Pasar Ruteng", bentuk: "PG", level: "C3", sulit: "Sedang" },
+  { no: 3, tp: 1, materi: "Dinamika Partikel", indikator: "Menentukan gaya normal (berat semu) pada lift yang diperlambat", stimulus: "Lift hotel", bentuk: "PG", level: "C3", sulit: "Sedang" },
+  { no: 4, tp: 2, materi: "Dinamika Rotasi", indikator: "Mengidentifikasi besaran rotasi yang analog dengan massa", stimulus: "Analogi translasi–rotasi", bentuk: "PG", level: "C2", sulit: "Mudah" },
+  { no: 5, tp: 2, materi: "Dinamika Rotasi", indikator: "Menghitung momen gaya dengan gaya membentuk sudut", stimulus: "Kunci pas petani", bentuk: "PG", level: "C3", sulit: "Mudah" },
+  { no: 6, tp: 2, materi: "Dinamika Rotasi", indikator: "Menghitung percepatan sudut dari momen gaya dan momen inersia", stimulus: "Batang homogen", bentuk: "PG", level: "C3", sulit: "Sedang" },
+  { no: 7, tp: 2, materi: "Dinamika Rotasi", indikator: "Menentukan kecepatan silinder menggelinding dengan kekekalan energi", stimulus: "Silinder pada bidang miring", bentuk: "PG", level: "C4", sulit: "Sulit" },
+  { no: 8, tp: 2, materi: "Keseimbangan Benda Tegar", indikator: "Menyebutkan syarat kesetimbangan statis", stimulus: "Jungkat-jungkit", bentuk: "PG", level: "C2", sulit: "Mudah" },
+  { no: 9, tp: 2, materi: "Keseimbangan Benda Tegar", indikator: "Menghitung gaya tumpuan pada papan", stimulus: "Jembatan papan di parit kebun", bentuk: "PG", level: "C3", sulit: "Sedang" },
+  { no: 10, tp: 2, materi: "Keseimbangan Benda Tegar", indikator: "Menentukan titik berat bangun gabungan", stimulus: "Papan berbentuk L (koordinat)", bentuk: "PG", level: "C3", sulit: "Sedang" },
+  { no: 11, tp: 2, materi: "Keseimbangan Benda Tegar", indikator: "Menentukan koordinat titik berat segitiga siku-siku", stimulus: "Segitiga siku-siku (koordinat)", bentuk: "PG", level: "C3", sulit: "Sedang" },
+  { no: 12, tp: 3, materi: "Fluida Statis", indikator: "Menghitung tekanan hidrostatis", stimulus: "Penyelam di perairan NTT", bentuk: "PG", level: "C3", sulit: "Mudah" },
+  { no: 13, tp: 3, materi: "Fluida Statis", indikator: "Menerapkan Hukum Pascal pada dongkrak hidrolik", stimulus: "Bengkel di Ruteng", bentuk: "PG", level: "C3", sulit: "Mudah" },
+  { no: 14, tp: 3, materi: "Fluida Statis", indikator: "Menentukan bagian benda yang muncul di permukaan (Archimedes)", stimulus: "Balok kayu di sungai", bentuk: "PG", level: "C3", sulit: "Sedang" },
+  { no: 15, tp: 3, materi: "Fluida Statis", indikator: "Menentukan massa jenis benda dari berat di udara dan di air", stimulus: "Data penimbangan batu sungai", bentuk: "PG", level: "C4", sulit: "Sedang" },
+  { no: 16, tp: 3, materi: "Fluida Statis", indikator: "Menganalisis beda tinggi permukaan zat cair pada pipa U", stimulus: "Pipa U air–minyak", bentuk: "PG", level: "C4", sulit: "Sulit" },
+  { no: 17, tp: 3, materi: "Fluida Dinamis", indikator: "Menghitung waktu pengisian wadah dari debit", stimulus: "Selang irigasi kebun", bentuk: "PG", level: "C3", sulit: "Mudah" },
+  { no: 18, tp: 3, materi: "Fluida Dinamis", indikator: "Menerapkan persamaan kontinuitas", stimulus: "Pipa irigasi menyempit", bentuk: "PG", level: "C3", sulit: "Sedang" },
+  { no: 19, tp: 3, materi: "Fluida Dinamis", indikator: "Menentukan jangkauan semburan air (Torricelli)", stimulus: "Tangki air bocor", bentuk: "PG", level: "C4", sulit: "Sulit" },
+  { no: 20, tp: 3, materi: "Fluida Dinamis", indikator: "Menghitung tekanan pada penyempitan pipa (Bernoulli)", stimulus: "Pipa mendatar menyempit", bentuk: "PG", level: "C4", sulit: "Sedang" },
+  { no: 21, tp: 4, materi: "Gelombang Mekanik", indikator: "Mengidentifikasi contoh gelombang transversal", stimulus: "Tali yang digetarkan", bentuk: "PG", level: "C2", sulit: "Mudah" },
+  { no: 22, tp: 4, materi: "Gelombang Mekanik", indikator: "Menentukan cepat rambat dari persamaan gelombang", stimulus: "Persamaan simpangan", bentuk: "PG", level: "C3", sulit: "Sedang" },
+  { no: 23, tp: 4, materi: "Gelombang Mekanik", indikator: "Menganalisis perubahan panjang gelombang pada pembiasan", stimulus: "Gelombang laut dangkal ke dalam", bentuk: "PG", level: "C4", sulit: "Sedang" },
+  { no: 24, tp: 5, materi: "Gelombang Bunyi", indikator: "Menentukan taraf intensitas pada jarak berbeda", stimulus: "Mesin penggiling kopi", bentuk: "PG", level: "C3", sulit: "Sedang" },
+  { no: 25, tp: 1, materi: "Dinamika Partikel", indikator: "Menganalisis percepatan dan tegangan tali pada sistem katrol", stimulus: "Dua karung beras pada katrol", bentuk: "PGK", level: "C4", sulit: "Sedang" },
+  { no: 26, tp: 2, materi: "Dinamika Rotasi", indikator: "Menilai pernyataan tentang kekekalan momentum sudut", stimulus: "Penari berputar", bentuk: "PGK", level: "C5", sulit: "Sulit" },
+  { no: 27, tp: 2, materi: "Keseimbangan Benda Tegar", indikator: "Memilih pernyataan benar tentang jenis kesetimbangan dan stabilitas", stimulus: "Rumah adat Mbaru Niang", bentuk: "PGK", level: "C2", sulit: "Mudah" },
+  { no: 28, tp: 3, materi: "Fluida Statis", indikator: "Memilih pernyataan benar tentang tegangan permukaan, kapilaritas, viskositas", stimulus: "Pengamatan pipa kapiler", bentuk: "PGK", level: "C2", sulit: "Sedang" },
+  { no: 29, tp: 3, materi: "Fluida Dinamis", indikator: "Menilai pernyataan penerapan kontinuitas dan Bernoulli", stimulus: "Sayap pesawat dan penyemprot", bentuk: "PGK", level: "C5", sulit: "Sedang" },
+  { no: 30, tp: 4, materi: "Gelombang Mekanik", indikator: "Memilih pernyataan benar tentang polarisasi, difraksi, interferensi, dispersi", stimulus: "Fenomena gelombang", bentuk: "PGK", level: "C2", sulit: "Sedang" },
+  { no: 31, tp: 5, materi: "Gelombang Bunyi", indikator: "Memilih pernyataan benar tentang efek Doppler", stimulus: "Ambulans melintas", bentuk: "PGK", level: "C2", sulit: "Mudah" },
+  { no: 32, tp: 5, materi: "Gelombang Bunyi", indikator: "Menganalisis cepat rambat bunyi di berbagai medium", stimulus: "Tabel cepat rambat bunyi", bentuk: "PGK", level: "C4", sulit: "Sedang" },
+  { no: 33, tp: 2, materi: "Dinamika Rotasi", indikator: "Menganalisis dinamika sistem timba–katrol", stimulus: "Sumur timba", bentuk: "BS", level: "C4", sulit: "Sulit" },
+  { no: 34, tp: 2, materi: "Keseimbangan Benda Tegar", indikator: "Menganalisis posisi titik tumpu pikulan", stimulus: "Pedagang di Pasar Ruteng", bentuk: "BS", level: "C5", sulit: "Sulit" },
+  { no: 35, tp: 3, materi: "Fluida Statis", indikator: "Menganalisis gaya apung pada perahu", stimulus: "Perahu nelayan", bentuk: "BS", level: "C5", sulit: "Sulit" },
+  { no: 36, tp: 3, materi: "Fluida Statis", indikator: "Menyimpulkan hubungan tekanan dan kedalaman dari tabel", stimulus: "Tabel hasil percobaan", bentuk: "BS", level: "C5", sulit: "Sedang" },
+  { no: 37, tp: 3, materi: "Fluida Dinamis", indikator: "Mengevaluasi besaran aliran pada dua pipa berhubungan", stimulus: "Pipa air bersih desa", bentuk: "BS", level: "C5", sulit: "Sulit" },
+  { no: 38, tp: 4, materi: "Gelombang Mekanik", indikator: "Menganalisis besaran-besaran pada gelombang mekanik", stimulus: "Besaran-besaran gelombang", bentuk: "BS", level: "C4", sulit: "Sedang" },
+  { no: 39, tp: 5, materi: "Gelombang Bunyi", indikator: "Mengevaluasi frekuensi yang didengar pada efek Doppler", stimulus: "Ambulans mendekati dan menjauhi", bentuk: "BS", level: "C5", sulit: "Sulit" },
+  { no: 40, tp: 5, materi: "Gelombang Bunyi", indikator: "Mengevaluasi intensitas dan taraf intensitas bunyi", stimulus: "Pengeras suara di pasar", bentuk: "BS", level: "C5", sulit: "Sulit" }
+];
+
+// ============================================================================
+// DATA MODUL BELAJAR TERPANDU PER TP (1 - 5)
+// ============================================================================
+const MODULES_DATA = {
+  1: {
+    title: "TP 1: Hukum Newton & Dinamika Partikel",
+    covers: "Indikator No. 1, 2, 3, dan 25",
+    concept: `
+      <p><strong>Inti Konsep:</strong> Dinamika mempelajari gerak benda beserta penyebabnya (gaya). Ada tiga hukum dasar Newton:</p>
+      <ul style="padding-left:20px; margin-top:8px;">
+        <li><strong>Hukum I Newton (Inersia/Kelembaman):</strong> Benda mempertahankan keadaannya (diam atau GLB) jika resultan gaya nol (\\(\\sum F = 0\\)). Saat bus Trans Flores mengerem mendadak, tubuh penumpang cenderung terus bergerak maju karena kelembaman.</li>
+        <li><strong>Hukum II Newton:</strong> Percepatan benda sebanding dengan resultan gaya searah gerak dan berbanding terbalik dengan massanya.</li>
+        <li><strong>Hukum III Newton (Aksi–Reaksi):</strong> Gaya aksi dan reaksi sama besar, berlawanan arah, dan bekerja pada dua benda berbeda.</li>
+      </ul>
+    `,
+    formulas: [
+      {
+        name: "Hukum II Newton & Gaya Gesek Kinetis",
+        math: "$$\\sum F = m \\cdot a \\qquad \\text{dan} \\qquad f_k = \\mu_k \\cdot N$$",
+        desc: "\\(F\\) = gaya (N), \\(m\\) = massa (kg), \\(a\\) = percepatan (\\(\\text{m/s}^2\\)), \\(\\mu_k\\) = koefisien gesek kinetis, \\(N\\) = gaya normal (N).",
+        trap: "Jebakan Umum: Pada bidang datar tanpa gaya miring, \\(N = m \\cdot g\\). Jangan lupa mengurangkan gaya gesek \\(f_k\\) dari gaya tarik sebelum membagi dengan massa!"
+      },
+      {
+        name: "Gaya Normal (Berat Semu) di Dalam Lift",
+        math: "$$\\sum F_y = m \\cdot a \\implies \\begin{cases} N - w = m \\cdot a & (\\text{percepatan } a \\text{ ke atas}) \\\\ w - N = m \\cdot a & (\\text{percepatan } a \\text{ ke bawah}) \\end{cases}$$",
+        desc: "\\(w = m \\cdot g\\) adalah berat asli (N), \\(N\\) adalah gaya normal/berat semu (N).",
+        trap: "Jebakan Umum: 'Bergerak ke atas lalu diperlambat' artinya arah percepatan \\(a\\) berlawanan dengan gerak, yaitu <strong>ke bawah</strong>! Maka \\(N = m(g - a)\\) (terasa lebih ringan). Sebaliknya, bergerak ke bawah diperlambat berarti \\(a\\) ke atas, sehingga \\(N = m(g + a)\\)."
+      },
+      {
+        name: "Sistem Dua Benda pada Katrol Licin",
+        math: "$$a = \\frac{(m_1 - m_2)g}{m_1 + m_2} \\qquad \\text{dan} \\qquad T = m_2(g + a) = m_1(g - a)$$",
+        desc: "Berlaku untuk dua beban \\(m_1 > m_2\\) digantung vertikal pada katrol licin (massa katrol diabaikan).",
+        trap: "Jebakan Umum: Massa total sistem adalah penjumlahan kedua massa (\\(m_1 + m_2\\)), bukan selisihnya."
+      }
+    ],
+    examples: [
+      {
+        level: "Dasar (Indikator No. 2)",
+        question: "Sebuah peti sayur bermassa 20 kg ditarik mendatar di lantai Pasar Ruteng dengan gaya 100 N. Jika koefisien gesek kinetis lantai \\(\\mu_k = 0,2\\) dan \\(g = 10\\text{ m/s}^2\\), hitung percepatan peti!",
+        diketahui: "\\(m = 20\\text{ kg}\\), \\(F = 100\\text{ N}\\), \\(\\mu_k = 0,2\\), \\(g = 10\\text{ m/s}^2\\).",
+        ditanya: "Percepatan peti (\\(a\\)).",
+        strategi: "Hitung gaya normal \\(N = m g\\), cari gaya gesek \\(f_k = \\mu_k N\\), lalu terapkan \\(\\sum F = m a\\).",
+        perhitungan: "$$N = 20 \\times 10 = 200\\text{ N}$$ $$f_k = 0,2 \\times 200 = 40\\text{ N}$$ $$a = \\frac{F - f_k}{m} = \\frac{100 - 40}{20} = \\frac{60}{20} = 3\\text{ m/s}^2$$",
+        makna: "Peti bergerak dipercepat searah tarikan sebesar \\(3\\text{ m/s}^2\\) karena gaya tarik melampaui gaya gesek."
+      },
+      {
+        level: "Menengah – Tingkat UAS (Indikator No. 3)",
+        question: "Seorang tamu hotel bermassa 60 kg berada di dalam lift yang sedang bergerak naik dengan perlambatan \\(2\\text{ m/s}^2\\). Jika \\(g = 10\\text{ m/s}^2\\), berapa gaya normal lantai lift terhadap kaki orang tersebut?",
+        diketahui: "\\(m = 60\\text{ kg}\\), gerak naik diperlambat \\(\\implies a = 2\\text{ m/s}^2\\) arah ke bawah, \\(g = 10\\text{ m/s}^2\\).",
+        ditanya: "Gaya normal (\\(N\\)).",
+        strategi: "Karena percepatan mengarah ke bawah, gaya ke bawah (\\(w\\)) lebih besar dari gaya ke atas (\\(N\\)): \\(w - N = m a\\).",
+        perhitungan: "$$w = 60 \\times 10 = 600\\text{ N}$$ $$N = w - m a = 600 - (60 \\times 2) = 480\\text{ N}$$",
+        makna: "Berat semu penumpang berkurang dari 600 N menjadi 480 N sesaat sebelum lift berhenti di lantai atas."
+      }
+    ],
+    summary: [
+      "Hukum I Newton menjelaskan kecenderungan benda mempertahankan gerak (inersia) saat direm atau digas mendadak.",
+      "Gaya gesek selalu berlawanan arah dengan kecenderungan gerak benda.",
+      "Kunci soal lift adalah menentukan <strong>arah percepatan \\(a\\)</strong>: naik dipercepat atau turun diperlambat \\(\\to N = m(g+a)\\); naik diperlambat atau turun dipercepat \\(\\to N = m(g-a)\\).",
+      "Pada katrol licin, tegangan tali di kedua sisi sama besar dan percepatan kedua beban sama besar."
+    ]
+  },
+
+  2: {
+    title: "TP 2: Dinamika Rotasi & Kesetimbangan Benda Tegar",
+    covers: "Indikator No. 4, 5, 6, 7, 8, 9, 10, 11, 26, 27, 33, dan 34",
+    concept: `
+      <p><strong>Inti Konsep:</strong> Pada gerak rotasi, penyebab benda berputar adalah <strong>momen gaya (torsi \\(\\tau\\))</strong>, sedangkan ukuran kelembaman benda terhadap rotasi adalah <strong>momen inersia (\\(I\\))</strong>—analog dengan massa pada gerak translasi.</p>
+      <p style="margin-top:8px;"><strong>Kesetimbangan Benda Tegar:</strong> Benda tegar berada dalam kesetimbangan statis jika tidak bertranslasi (\\(\\sum F = 0\\)) sekaligus tidak berotasi (\\(\\sum \\tau = 0\\)). Stabilitas benda bergantung pada letak <strong>titik berat</strong> dan luas alas tumpuannya (seperti struktur kerucut rumah adat Mbaru Niang yang berpusat massa rendah dan simetris).</p>
+    `,
+    formulas: [
+      {
+        name: "Momen Gaya (Torsi) & Hukum II Newton Rotasi",
+        math: "$$\\tau = r \\cdot F \\sin\\theta \\qquad \\text{dan} \\qquad \\sum \\tau = I \\cdot \\alpha$$",
+        desc: "\\(\\tau\\) = torsi (N·m), \\(r\\) = lengan gaya dari poros (m), \\(\\theta\\) = sudut antara \\(\\vec{r}\\) dan \\(\\vec{F}\\), \\(I\\) = momen inersia (\\(\\text{kg}\\cdot\\text{m}^2\\)), \\(\\alpha\\) = percepatan sudut (\\(\\text{rad/s}^2\\)).",
+        trap: "Jebakan Umum: Torsi bernilai nol jika garis kerja gaya tepat melewati poros (\\(r = 0\\)) atau sejajar batang (\\(\\theta = 0^\\circ\\) atau \\(180^\\circ\\))."
+      },
+      {
+        name: "Momen Inersia & Menggelinding (Kekekalan Energi)",
+        math: "$$I = k m R^2 \\qquad \\text{dan} \\qquad v = \\sqrt{\\frac{2 g h}{1 + k}}$$",
+        desc: "Konstanta \\(k\\): silinder pejal \\(k = \\frac{1}{2}\\), bola pejal \\(k = \\frac{2}{5}\\), silinder tipis berongga \\(k = 1\\). Batang homogen poros di ujung \\(I = \\frac{1}{3}mL^2\\), poros di tengah \\(I = \\frac{1}{12}mL^2\\).",
+        trap: "Jebakan Umum: Saat benda menggelinding menuruni bidang miring setinggi \\(h\\), energi potensial berubah menjadi energi kinetik translasi DAN rotasi (\\(mgh = \\frac{1}{2}mv^2 + \\frac{1}{2}I\\omega^2\\))."
+      },
+      {
+        name: "Kekekalan Momentum Sudut & Titik Berat",
+        math: "$$L_1 = L_2 \\implies I_1 \\omega_1 = I_2 \\omega_2 \\qquad ; \\qquad x_0 = \\frac{\\sum A_i x_i}{\\sum A_i}, \\quad y_0 = \\frac{\\sum A_i y_i}{\\sum A_i}$$",
+        desc: "Untuk segitiga pejal homogen: tinggi titik berat \\(y_0 = \\frac{1}{3}t\\) diukur dari alas (siku-siku), dan \\(x_0 = \\frac{1}{3}a\\) dari sisi tegak.",
+        trap: "Jebakan Umum: Jarak \\(\\frac{1}{3}\\) pada segitiga selalu diukur dari <strong>sisi alas/tegak</strong>, bukan dari titik puncak lancipnya (dari puncak jaraknya \\(\\frac{2}{3}\\))."
+      }
+    ],
+    examples: [
+      {
+        level: "Dasar (Indikator No. 5 & 6)",
+        question: "Petani mengencangkan baut memakai kunci pas sepanjang 30 cm dengan gaya 40 N membentuk sudut \\(30^\\circ\\) terhadap tangkai kunci. Hitung besar momen gaya yang dihasilkan!",
+        diketahui: "\\(r = 30\\text{ cm} = 0,3\\text{ m}\\), \\(F = 40\\text{ N}\\), \\(\\theta = 30^\\circ\\).",
+        ditanya: "Momen gaya (\\(\\tau\\)).",
+        strategi: "Gunakan rumus torsi bersudut \\(\\tau = r F \\sin\\theta\\).",
+        perhitungan: "$$\\tau = 0,3 \\times 40 \\times \\sin 30^\\circ = 12 \\times 0,5 = 6\\text{ N}\\cdot\\text{m}$$",
+        makna: "Hanya komponen gaya yang tegak lurus tangkai kunci (\\(F\\sin 30^\\circ = 20\\text{ N}\\)) yang efektif memutar baut."
+      },
+      {
+        level: "HOTS / UAS (Indikator No. 7)",
+        question: "Sebuah silinder pejal (\\(I = \\frac{1}{2}mR^2\\)) dilepas dari puncak bidang miring kasar setinggi \\(h = 1,5\\text{ m}\\) dan menggelinding sempurna tanpa tergelincir. Jika \\(g = 10\\text{ m/s}^2\\), tentukan kelajuan pusat massa silinder di dasar bidang!",
+        diketahui: "\\(k = \\frac{1}{2}\\), \\(h = 1,5\\text{ m}\\), \\(g = 10\\text{ m/s}^2\\).",
+        ditanya: "Kelajuan linear (\\(v\\)) di dasar bidang.",
+        strategi: "Terapkan hukum kekekalan energi mekanik untuk gerak menggelinding: \\(v = \\sqrt{\\frac{2gh}{1+k}}\\).",
+        perhitungan: "$$v = \\sqrt{\\frac{2 \\times 10 \\times 1,5}{1 + 0,5}} = \\sqrt{\\frac{30}{1,5}} = \\sqrt{20} = 2\\sqrt{5}\\text{ m/s}$$",
+        makna: "Kelajuan menggelinding lebih kecil dibanding meluncur licin (\\(\\sqrt{30}\\text{ m/s}\\)) karena sebagian energi dipakai untuk berotasi."
+      }
+    ],
+    summary: [
+      "Analogi: massa \\(m \\leftrightarrow I\\), gaya \\(F \\leftrightarrow \\tau\\), percepatan \\(a \\leftrightarrow \\alpha\\), momentum \\(p \\leftrightarrow L\\).",
+      "Syarat kesetimbangan benda tegar: \\(\\sum F_x = 0\\), \\(\\sum F_y = 0\\), dan \\(\\sum \\tau = 0\\).",
+      "Saat penari menarik lengannya ke tubuh, momen inersia \\(I\\) mengecil sehingga kecepatan sudut \\(\\omega\\) membesar (\\(I_1\\omega_1 = I_2\\omega_2\\)).",
+      "Pada sistem timba–katrol bermassa (katrol ikut berputar), tegangan tali bagian vertikal dan beban tidak sama besar karena selisih torsi memutar katrol."
+    ]
+  },
+
+  3: {
+    title: "TP 3: Fluida Statis & Fluida Dinamis",
+    covers: "Indikator No. 12–20, 28, 29, 35, 36, dan 37",
+    concept: `
+      <p><strong>Inti Konsep Fluida Statis:</strong> Fluida diam menekan ke segala arah tegak lurus permukaan. Tekanan hidrostatis bergantung pada kedalaman dari permukaan bebas, massa jenis fluida, dan gravitasi—tidak bergantung pada bentuk wadah. Hukum Archimedes menyatakan benda tercelup mengalami gaya apung ke atas sebesar berat fluida yang dipindahkan.</p>
+      <p style="margin-top:8px;"><strong>Inti Konsep Fluida Dinamis:</strong> Fluida ideal bersifat tunak (stasioner), tak termampatkan, dan non-viskos. Menurut asas kontinuitas, aliran lebih cepat di pipa sempit; menurut asas Bernoulli, di tempat yang kelajuannya tinggi justru tekanannya rendah.</p>
+    `,
+    formulas: [
+      {
+        name: "Tekanan Hidrostatis, Pipa U, & Hukum Pascal",
+        math: "$$P_h = \\rho g h \\quad ; \\quad \\rho_1 h_1 = \\rho_2 h_2 \\quad ; \\quad \\frac{F_1}{A_1} = \\frac{F_2}{A_2}$$",
+        desc: "\\(\\rho\\) = massa jenis (\\(\\text{kg/m}^3\\)), \\(h\\) = kedalaman dari permukaan (m), \\(A\\) = luas penampang (\\(\\text{m}^2\\)).",
+        trap: "Jebakan Umum: Kedalaman \\(h\\) selalu diukur dari <strong>permukaan atas zat cair ke titik tinjau</strong>, bukan dari dasar laut/kolam!"
+      },
+      {
+        name: "Gaya Apung (Archimedes) & Benda Terapung",
+        math: "$$F_A = \\rho_f g V_{\\text{tercelup}} = w_{\\text{udara}} - w_{\\text{fluida}} \\quad ; \\quad \\frac{V_{\\text{tercelup}}}{V_{\\text{total}}} = \\frac{\\rho_{\\text{benda}}}{\\rho_{\\text{fluida}}}$$",
+        desc: "Bagian benda yang <strong>muncul</strong> di atas permukaan: \\(V_{\\text{muncul}} = V_{\\text{total}} - V_{\\text{tercelup}}\\).",
+        trap: "Jebakan Umum: Perhatikan apakah soal menanyakan fraksi yang <strong>tercelup</strong> atau yang <strong>muncul di permukaan</strong>!"
+      },
+      {
+        name: "Debit, Kontinuitas, Torricelli, & Bernoulli",
+        math: "$$Q = \\frac{V}{t} = A_1 v_1 = A_2 v_2 \\quad ; \\quad v = \\sqrt{2gh_1}, \\; X = 2\\sqrt{h_1 h_2}$$",
+        math2: "$$P_1 + \\frac{1}{2}\\rho v_1^2 + \\rho g h_1 = P_2 + \\frac{1}{2}\\rho v_2^2 + \\rho g h_2$$",
+        desc: "Pada tangki bocor: \\(h_1\\) = jarak lubang dari permukaan air atas; \\(h_2\\) = tinggi lubang dari tanah/lantai.",
+        trap: "Jebakan Umum: Pada pipa mendatar (\\(h_1 = h_2\\)), suku \\(\\rho g h\\) saling meniadakan. Pastikan mengubah satuan tekanan dari kPa ke Pa (\\(\\times 1000\\))."
+      }
+    ],
+    examples: [
+      {
+        level: "Menengah (Indikator No. 14 & 16)",
+        question: "Sebuah balok kayu bermassa jenis \\(0,6\\text{ g/cm}^3\\) mengapung di air sungai (\\(\\rho_{\\text{air}} = 1\\text{ g/cm}^3\\)). Berapa persen volume balok yang muncul di atas permukaan air?",
+        diketahui: "\\(\\rho_b = 0,6\\text{ g/cm}^3\\), \\(\\rho_f = 1\\text{ g/cm}^3\\).",
+        ditanya: "Persentase volume muncul.",
+        strategi: "Cari fraksi volume tercelup terlebih dahulu, lalu kurangkan dari 100%.",
+        perhitungan: "$$\\frac{V_{\\text{celup}}}{V} = \\frac{0,6}{1} = 0,6 = 60\\%$$ $$V_{\\text{muncul}} = 100\\% - 60\\% = 40\\%$$",
+        makna: "Sebesar 60% bagian balok terendam dan 40% muncul di permukaan."
+      },
+      {
+        level: "HOTS / UAS (Indikator No. 19)",
+        question: "Sebuah tangki air memiliki ketinggian air total 5 m. Pada dinding tangki terdapat lubang kebocoran 1,8 m di atas permukaan tanah. Tentukan jangkauan mendatar semburan air saat menyentuh tanah!",
+        diketahui: "Tinggi total = 5 m, tinggi lubang dari tanah \\(h_2 = 1,8\\text{ m}\\), maka kedalaman lubang dari permukaan air \\(h_1 = 5 - 1,8 = 3,2\\text{ m}\\).",
+        ditanya: "Jangkauan mendatar (\\(X\\)).",
+        strategi: "Gunakan rumus jangkauan Torricelli \\(X = 2\\sqrt{h_1 h_2}\\).",
+        perhitungan: "$$X = 2\\sqrt{3,2 \\times 1,8} = 2\\sqrt{5,76} = 2 \\times 2,4 = 4,8\\text{ m}$$",
+        makna: "Air menyembur menyentuh tanah sejauh 4,8 m dari dinding tangki."
+      }
+    ],
+    summary: [
+      "Tekanan hidrostatis hanya dipengaruhi kedalaman \\(h\\) dari permukaan dan massa jenis fluida.",
+      "Gejala kapilaritas naik (air dalam pipa kaca) terjadi karena gaya adhesi > kohesi; kapilaritas turun (raksa) karena kohesi > adhesi.",
+      "Gaya angkat sayap pesawat terjadi karena udara di atas sayap mengalir lebih cepat sehingga tekanannya lebih kecil daripada di bawah sayap (\\(P_{\\text{bawah}} > P_{\\text{atas}}\\))."
+    ]
+  },
+
+  4: {
+    title: "TP 4: Gelombang Mekanik",
+    covers: "Indikator No. 21, 22, 23, 30, dan 38",
+    concept: `
+      <p><strong>Inti Konsep:</strong> Gelombang mekanik adalah rambatan getaran yang memerlukan medium. Berdasarkan arah getarnya: <strong>gelombang transversal</strong> (arah getar tegak lurus arah rambat, misal gelombang tali & gelombang permukaan air) dan <strong>gelombang longitudinal</strong> (arah getar sejajar arah rambat, misal bunyi & pegas/slinki yang didorong).</p>
+      <p style="margin-top:8px;"><strong>Sifat Gelombang:</strong> Pemantulan (refleksi), pembiasan (refraksi — cepat rambat dan panjang gelombang berubah saat pindah medium, sedangkan <strong>frekuensi tetap</strong>), pelenturan melewati celah sempit (difraksi), perpaduan dua gelombang (interferensi), penguraian warna (dispersi), dan penyerapan sebagian arah getar (polarisasi — <strong>hanya terjadi pada gelombang transversal</strong>).</p>
+    `,
+    formulas: [
+      {
+        name: "Persamaan Gelombang Berjalan & Cepat Rambat",
+        math: "$$y = A \\sin(\\omega t \\mp k x) \\qquad ; \\qquad v = \\lambda f = \\frac{\\lambda}{T} = \\frac{\\omega}{k}$$",
+        desc: "\\(A\\) = amplitudo (m), \\(\\omega = 2\\pi f\\) = frekuensi sudut (rad/s), \\(k = \\frac{2\\pi}{\\lambda}\\) = bilangan gelombang (\\(\\text{m}^{-1}\\)).",
+        trap: "Jebakan Umum: Tanda negatif (\\(\\omega t - kx\\)) berarti gelombang merambat ke <strong>kanan (+x)</strong>; tanda positif (\\(\\omega t + kx\\)) berarti merambat ke <strong>kiri (-x)</strong>. Cara cepat mencari cepat rambat: \\(v = \\frac{\\text{koefisien } t}{\\text{koefisien } x}\\)."
+      },
+      {
+        name: "Pembiasan Gelombang (Hukum Snellius)",
+        math: "$$\\frac{v_1}{v_2} = \\frac{\\lambda_1}{\\lambda_2} = \\frac{\\sin i}{\\sin r} \\qquad (f_1 = f_2 = \\text{konstan})$$",
+        desc: "Saat gelombang laut bergerak dari perairan dangkal ke dalam, cepat rambat \\(v\\) meningkat sehingga panjang gelombang \\(\\lambda\\) ikut membesar.",
+        trap: "Jebakan Umum: Frekuensi gelombang tidak pernah berubah saat mengalami pembiasan!"
+      }
+    ],
+    examples: [
+      {
+        level: "Dasar – Menengah (Indikator No. 22)",
+        question: "Persamaan simpangan gelombang tali dinyatakan oleh \\(y = 0,04 \\sin(20\\pi t - 4\\pi x)\\) dengan \\(x, y\\) dalam meter dan \\(t\\) dalam sekon. Tentukan cepat rambat dan arah rambat gelombang!",
+        diketahui: "\\(\\omega = 20\\pi\\text{ rad/s}\\), \\(k = 4\\pi\\text{ m}^{-1}\\), tanda di depan \\(kx\\) adalah negatif.",
+        ditanya: "Cepat rambat (\\(v\\)) dan arah rambat.",
+        strategi: "Gunakan \\(v = \\frac{\\omega}{k}\\) dan baca tanda sebelum \\(kx\\).",
+        perhitungan: "$$v = \\frac{20\\pi}{4\\pi} = 5\\text{ m/s}$$",
+        makna: "Gelombang merambat ke arah sumbu-x positif (kanan) dengan kelajuan 5 m/s."
+      },
+      {
+        level: "Analisis (Indikator No. 23)",
+        question: "Gelombang air laut merambat dari daerah dangkal dengan kelajuan \\(4\\text{ m/s}\\) dan panjang gelombang \\(2\\text{ m}\\) menuju perairan dalam yang kelajuannya \\(6\\text{ m/s}\\). Berapa panjang gelombang di perairan dalam?",
+        diketahui: "\\(v_1 = 4\\text{ m/s}\\), \\(\\lambda_1 = 2\\text{ m}\\), \\(v_2 = 6\\text{ m/s}\\).",
+        ditanya: "\\(\\lambda_2\\).",
+        strategi: "Karena frekuensi tetap, gunakan perbandingan \\(\\frac{v_1}{v_2} = \\frac{\\lambda_1}{\\lambda_2}\\).",
+        perhitungan: "$$\\frac{4}{6} = \\frac{2}{\\lambda_2} \\implies \\lambda_2 = \\frac{12}{4} = 3\\text{ m}$$",
+        makna: "Di perairan dalam gelombang bergerak lebih cepat sehingga jarak antarpuncak (\\(\\lambda\\)) melebar menjadi 3 m."
+      }
+    ],
+    summary: [
+      "Hanya gelombang transversal yang dapat mengalami <strong>polarisasi</strong>; gelombang longitudinal (seperti bunyi) tidak dapat terpolarisasi.",
+      "Dari persamaan \\(y = A\\sin(\\omega t - kx)\\): \\(f = \\frac{\\omega}{2\\pi}\\), \\(\\lambda = \\frac{2\\pi}{k}\\), dan \\(v = \\frac{\\omega}{k}\\).",
+      "Pada pembiasan gelombang: \\(f\\) tetap, sedangkan \\(v\\) berbanding lurus dengan \\(\\lambda\\)."
+    ]
+  },
+
+  5: {
+    title: "TP 5: Gelombang Bunyi",
+    covers: "Indikator No. 24, 31, 32, 39, dan 40",
+    concept: `
+      <p><strong>Inti Konsep:</strong> Bunyi adalah gelombang longitudinal mekanik yang merambat paling cepat pada zat padat, lalu zat cair, dan paling lambat pada gas (\\(v_{\\text{padat}} > v_{\\text{cair}} > v_{\\text{gas}}\\)) karena kerapatan partikel dan modulus elastisitas zat padat jauh lebih besar.</p>
+      <p style="margin-top:8px;"><strong>Efek Doppler:</strong> Perubahan frekuensi bunyi yang diterima pendengar akibat gerak relatif antara sumber bunyi dan pendengar. Jika saling mendekat, frekuensi terdengar lebih tinggi; jika saling menjauh, frekuensi terdengar lebih rendah.</p>
+    `,
+    formulas: [
+      {
+        name: "Efek Doppler",
+        math: "$$f_p = \\frac{v \\pm v_p}{v \\mp v_s} \\cdot f_s$$",
+        desc: "\\(v\\) = cepat rambat bunyi di udara (m/s), \\(v_p\\) = kecepatan pendengar, \\(v_s\\) = kecepatan sumber, \\(f_s\\) = frekuensi sumber (Hz).",
+        trap: "Aturan Tanda Anti-Tertukar: Bayangkan garis dari <strong>Pendengar (kiri) ke Sumber (kanan)</strong>. Bergerak ke kanan = positif (+), ke kiri = negatif (-). Maka: Pendengar mendekati sumber (ke kanan) \\(\\to +v_p\\); Pendengar menjauhi (ke kiri) \\(\\to -v_p\\); Sumber mendekati pendengar (ke kiri) \\(\\to -v_s\\); Sumber menjauhi (ke kanan) \\(\\to +v_s\\)."
+      },
+      {
+        name: "Intensitas & Taraf Intensitas Bunyi",
+        math: "$$I = \\frac{P}{4\\pi r^2} \\quad ; \\quad TI = 10 \\log\\left(\\frac{I}{I_0}\\right) \\quad ; \\quad TI_2 = TI_1 - 20 \\log\\left(\\frac{r_2}{r_1}\\right)$$",
+        desc: "\\(I_0 = 10^{-12}\\text{ W/m}^2\\) (intensitas ambang), \\(TI\\) dalam desibel (dB). Jika ada \\(n\\) sumber identik bersama: \\(TI_n = TI_1 + 10 \\log n\\).",
+        trap: "Jebakan Umum: Perubahan jarak memakai faktor pengali <strong>20 log</strong> (\\(TI_2 = TI_1 - 20\\log(r_2/r_1)\\)), sedangkan penambahan jumlah sumber memakai <strong>10 log</strong>!"
+      }
+    ],
+    examples: [
+      {
+        level: "Menengah (Indikator No. 24)",
+        question: "Mesin penggiling kopi menghasilkan taraf intensitas 80 dB pada jarak 2 m. Berapa taraf intensitas yang terdengar pada jarak 20 m dari mesin?",
+        diketahui: "\\(TI_1 = 80\\text{ dB}\\), \\(r_1 = 2\\text{ m}\\), \\(r_2 = 20\\text{ m}\\).",
+        ditanya: "\\(TI_2\\).",
+        strategi: "Gunakan rumus perubahan jarak \\(TI_2 = TI_1 - 20\\log(r_2/r_1)\\).",
+        perhitungan: "$$TI_2 = 80 - 20 \\log\\left(\\frac{20}{2}\\right) = 80 - 20 \\log(10) = 80 - 20(1) = 60\\text{ dB}$$",
+        makna: "Setiap jarak bertambah 10 kali lipat, taraf intensitas turun sebesar 20 dB."
+      },
+      {
+        level: "HOTS / UAS (Indikator No. 39)",
+        question: "Sebuah ambulans membunyikan sirene berfrekuensi 680 Hz bergerak dengan kelajuan 20 m/s mendekati seorang pejalan kaki yang diam di tepi jalan. Jika cepat rambat bunyi di udara 340 m/s, hitung frekuensi yang didengar pejalan kaki!",
+        diketahui: "\\(f_s = 680\\text{ Hz}\\), \\(v_s = 20\\text{ m/s}\\) (mendekati \\(\\to -v_s\\)), \\(v_p = 0\\), \\(v = 340\\text{ m/s}\\).",
+        ditanya: "\\(f_p\\).",
+        strategi: "Gunakan Efek Doppler dengan penyebut \\(v - v_s\\) karena sumber mendekati pendengar.",
+        perhitungan: "$$f_p = \\frac{340 + 0}{340 - 20} \\times 680 = \\frac{340}{320} \\times 680 = 722,5\\text{ Hz}$$",
+        makna: "Karena ambulans mendekat, frekuensi yang terdengar (722,5 Hz) lebih tinggi daripada frekuensi aslinya (680 Hz)."
+      }
+    ],
+    summary: [
+      "Cepat rambat bunyi paling besar di zat padat (misal baja/besi) dan paling kecil di gas.",
+      "Efek Doppler: saling mendekat \\(\\to f_p > f_s\\); saling menjauh \\(\\to f_p < f_s\\).",
+      "Intensitas bunyi berbanding terbalik dengan kuadrat jarak (\\(I \\propto 1/r^2\\)).",
+      "Jarak dikali 10 \\(\\to TI\\) berkurang 20 dB; jumlah sumber dikali 10 \\(\\to TI\\) bertambah 10 dB."
+    ]
+  }
+};
+
+// ============================================================================
+// BANK 40 SOAL LATIHAN INTERAKTIF (1-24 PG, 25-32 PGK, 33-40 BS)
+// ============================================================================
+const QUESTIONS_DATA = [
+  // --- BAGIAN A: PILIHAN GANDA (1-24) ---
+  {
+    no: 1, tp: 1, bentuk: "PG", sulit: "Mudah",
+    text: "Saat melintas di jalan berkelok menuju Ruteng, bus Trans Flores tiba-tiba mengerem mendadak sehingga seluruh penumpang terdorong ke depan. Peristiwa ini dijelaskan secara tepat oleh...",
+    options: [
+      "Hukum I Newton, karena tubuh penumpang cenderung mempertahankan keadaan gerak lurusnya.",
+      "Hukum II Newton, karena massa penumpang menghasilkan percepatan ke depan saat direm.",
+      "Hukum III Newton, karena kursi bus memberikan gaya aksi ke depan pada penumpang.",
+      "Hukum kekekalan momentum sudut pada roda bus yang berhenti berputar.",
+      "Gaya gesek statis lantai bus mendorong kaki penumpang ke arah depan."
+    ],
+    answer: 0,
+    hint: "Ingat konsep kelembaman (inersia): benda yang sedang bergerak cenderung terus bergerak.",
+    explanation: "Menurut Hukum I Newton (kelembaman), setiap benda cenderung mempertahankan keadaan geraknya. Saat bus direm mendadak, bagian bawah tubuh ikut berhenti bersama bus, sedangkan tubuh bagian atas tetap bergerak maju sehingga penumpang terdorong ke depan."
+  },
+  {
+    no: 2, tp: 1, bentuk: "PG", sulit: "Sedang",
+    text: "Di Pasar Ruteng, seorang pedagang mendorong peti sayur bermassa \\(25\\text{ kg}\\) di atas lantai datar kasar dengan gaya mendatar \\(125\\text{ N}\\). Jika koefisien gesek kinetis lantai \\(\\mu_k = 0,3\\) dan \\(g = 10\\text{ m/s}^2\\), percepatan peti tersebut adalah...",
+    options: ["\\(1,0\\text{ m/s}^2\\)", "\\(2,0\\text{ m/s}^2\\)", "\\(3,0\\text{ m/s}^2\\)", "\\(5,0\\text{ m/s}^2\\)", "\\(8,0\\text{ m/s}^2\\)"],
+    answer: 1,
+    hint: "Hitung dulu gaya gesek kinetis \\(f_k = \\mu_k m g\\), lalu gunakan \\(a = (F - f_k)/m\\).",
+    explanation: "Gaya normal \\(N = m g = 25 \\times 10 = 250\\text{ N}\\). Gaya gesek kinetis \\(f_k = \\mu_k N = 0,3 \\times 250 = 75\\text{ N}\\). Percepatan: \\(a = \\frac{125 - 75}{25} = \\frac{50}{25} = 2,0\\text{ m/s}^2\\)."
+  },
+  {
+    no: 3, tp: 1, bentuk: "PG", sulit: "Sedang",
+    text: "Seorang siswa bermassa \\(50\\text{ kg}\\) berdiri di atas timbangan di dalam lift hotel yang sedang bergerak ke bawah dan mengalami perlambatan \\(2\\text{ m/s}^2\\). Jika \\(g = 10\\text{ m/s}^2\\), gaya normal yang bekerja pada siswa tersebut adalah...",
+    options: ["\\(400\\text{ N}\\)", "\\(450\\text{ N}\\)", "\\(500\\text{ N}\\)", "\\(550\\text{ N}\\)", "\\(600\\text{ N}\\)"],
+    answer: 4,
+    hint: "Bergerak ke bawah lalu diperlambat berarti arah percepatan \\(a\\) mengarah ke atas!",
+    explanation: "Karena gerak ke bawah diperlambat, vektor percepatan \\(a\\) mengarah ke atas. Maka \\(N - w = m a \\implies N = m(g + a) = 50(10 + 2) = 600\\text{ N}\\)."
+  },
+  {
+    no: 4, tp: 2, bentuk: "PG", sulit: "Mudah",
+    text: "Dalam analisis analogi antara gerak translasi dan gerak rotasi, besaran pada gerak rotasi yang memiliki peran analog dengan massa (\\(m\\)) sebagai ukuran kelembaman benda adalah...",
+    options: ["Momen gaya (\\(\\tau\\))", "Momen inersia (\\(I\\))", "Momentum sudut (\\(L\\))", "Percepatan sudut (\\(\\alpha\\))", "Kecepatan sudut (\\(\\omega\\))"],
+    answer: 1,
+    hint: "Bandingkan rumus \\(F = m a\\) dengan \\(\\tau = I \\alpha\\).",
+    explanation: "Pada gerak translasi, massa \\(m\\) menyatakan ukuran kelembaman benda terhadap perubahan gerak lurus. Pada gerak rotasi, peran ini digantikan oleh momen inersia \\(I\\) (\\(\\tau = I\\alpha\\))."
+  },
+  {
+    no: 5, tp: 2, bentuk: "PG", sulit: "Mudah",
+    text: "Seorang petani membuka mur traktor menggunakan kunci pas sepanjang \\(40\\text{ cm}\\). Ia menarik ujung kunci pas dengan gaya \\(50\\text{ N}\\) yang membentuk sudut \\(30^\\circ\\) terhadap batang kunci pas. Besar momen gaya yang bekerja pada mur adalah...",
+    options: ["\\(10\\text{ N}\\cdot\\text{m}\\)", "\\(10\\sqrt{3}\\text{ N}\\cdot\\text{m}\\)", "\\(20\\text{ N}\\cdot\\text{m}\\)", "\\(100\\text{ N}\\cdot\\text{m}\\)", "\\(1000\\text{ N}\\cdot\\text{m}\\)"],
+    answer: 0,
+    hint: "Ubah 40 cm ke meter (0,4 m), lalu gunakan \\(\\tau = r F \\sin 30^\\circ\\).",
+    explanation: "\\(\\tau = r F \\sin\\theta = 0,4\\text{ m} \\times 50\\text{ N} \\times \\sin 30^\\circ = 20 \\times 0,5 = 10\\text{ N}\\cdot\\text{m}\\)."
+  },
+  {
+    no: 6, tp: 2, bentuk: "PG", sulit: "Sedang",
+    text: "Sebuah batang homogen memiliki momen inersia \\(0,25\\text{ kg}\\cdot\\text{m}^2\\) terhadap porosnya. Jika pada batang bekerja resultan momen gaya sebesar \\(1,5\\text{ N}\\cdot\\text{m}\\), percepatan sudut batang tersebut adalah...",
+    options: ["\\(0,375\\text{ rad/s}^2\\)", "\\(1,75\\text{ rad/s}^2\\)", "\\(3,0\\text{ rad/s}^2\\)", "\\(6,0\\text{ rad/s}^2\\)", "\\(15,0\\text{ rad/s}^2\\)"],
+    answer: 3,
+    hint: "Gunakan Hukum II Newton untuk rotasi: \\(\\alpha = \\tau / I\\).",
+    explanation: "Dari \\(\\sum \\tau = I \\alpha\\), diperoleh \\(\\alpha = \\frac{1,5}{0,25} = 6,0\\text{ rad/s}^2\\)."
+  },
+  {
+    no: 7, tp: 2, bentuk: "PG", sulit: "Sulit",
+    text: "Sebuah silinder pejal (\\(I = \\frac{1}{2}mR^2\\)) dilepaskan dari keadaan diam di puncak bidang miring kasar dengan ketinggian \\(h = 3\\text{ m}\\). Jika silinder menggelinding sempurna tanpa slip dan \\(g = 10\\text{ m/s}^2\\), kelajuan pusat massa silinder saat tiba di dasar bidang miring adalah...",
+    options: ["\\(2\\sqrt{5}\\text{ m/s}\\)", "\\(2\\sqrt{10}\\text{ m/s}\\)", "\\(2\\sqrt{15}\\text{ m/s}\\)", "\\(\\sqrt{30}\\text{ m/s}\\)", "\\(6\\text{ m/s}\\)"],
+    answer: 1,
+    hint: "Gunakan rumus kecepatan menggelinding \\(v = \\sqrt{\\frac{2gh}{1+k}}\\) dengan \\(k = 1/2\\).",
+    explanation: "$$v = \\sqrt{\\frac{2gh}{1 + k}} = \\sqrt{\\frac{2 \\times 10 \\times 3}{1 + 0,5}} = \\sqrt{\\frac{60}{1,5}} = \\sqrt{40} = 2\\sqrt{10}\\text{ m/s}$$"
+  },
+  {
+    no: 8, tp: 2, bentuk: "PG", sulit: "Mudah",
+    text: "Dua anak bermain jungkat-jungkit hingga papan berada dalam posisi setimbang statis horizontal. Syarat mutlak yang harus dipenuhi oleh sistem papan jungkat-jungkit tersebut adalah...",
+    options: [
+      "\\(\\sum F = 0\\) dan \\(\\sum \\tau = 0\\)",
+      "\\(\\sum F \\neq 0\\) dan \\(\\sum \\tau = 0\\)",
+      "\\(\\sum F = 0\\) dan \\(\\sum \\tau \\neq 0\\)",
+      "Massa kedua anak harus sama besar",
+      "Jarak kedua anak dari poros harus sama panjang"
+    ],
+    answer: 0,
+    hint: "Kesetimbangan statis benda tegar mensyaratkan tidak ada gerak translasi maupun gerak rotasi.",
+    explanation: "Syarat kesetimbangan statis benda tegar adalah resultan gaya sama dengan nol (\\(\\sum F = 0\\)) dan resultan momen gaya terhadap titik poros mana pun sama dengan nol (\\(\\sum \\tau = 0\\))."
+  },
+  {
+    no: 9, tp: 2, bentuk: "PG", sulit: "Sedang",
+    text: "Sebuah papan jembatan homogen sepanjang \\(4\\text{ m}\\) dengan berat \\(200\\text{ N}\\) diletakkan mendatar di atas dua tumpuan A dan B di kedua ujungnya untuk menyeberangi parit kebun. Seorang anak seberat \\(400\\text{ N}\\) berdiri pada jarak \\(1\\text{ m}\\) dari tumpuan A. Besar gaya normal yang diberikan tumpuan A adalah...",
+    options: ["\\(200\\text{ N}\\)", "\\(300\\text{ N}\\)", "\\(350\\text{ N}\\)", "\\(400\\text{ N}\\)", "\\(500\\text{ N}\\)"],
+    answer: 3,
+    hint: "Jadikan tumpuan B sebagai poros (\\(\\sum \\tau_B = 0\\)). Berat papan bekerja di tengah (2 m dari B), berat anak 3 m dari B.",
+    explanation: "Dengan poros di B: \\(N_A(4) - w_{\\text{papan}}(2) - w_{\\text{anak}}(3) = 0 \\implies 4N_A = 200(2) + 400(3) = 400 + 1200 = 1600 \\implies N_A = 400\\text{ N}\\)."
+  },
+  {
+    no: 10, tp: 2, bentuk: "PG", sulit: "Sedang",
+    text: "Sebuah papan homogen berbentuk huruf L terdiri dari persegi panjang vertikal berukuran lebar \\(2\\text{ cm}\\) (\\(0 \\le x \\le 2\\)) dan tinggi \\(6\\text{ cm}\\) (\\(0 \\le y \\le 6\\)), serta persegi panjang mendatar berukuran lebar \\(4\\text{ cm}\\) (\\(2 \\le x \\le 6\\)) dan tinggi \\(2\\text{ cm}\\) (\\(0 \\le y \\le 2\\)). Koordinat absis titik berat (\\(x_0\\)) papan L tersebut adalah...",
+    options: ["\\(2,0\\text{ cm}\\)", "\\(2,2\\text{ cm}\\)", "\\(2,5\\text{ cm}\\)", "\\(3,0\\text{ cm}\\)", "\\(3,5\\text{ cm}\\)"],
+    answer: 1,
+    hint: "Bagian 1: \\(A_1 = 2\\times 6 = 12\\), \\(x_1 = 1\\). Bagian 2: \\(A_2 = 4\\times 2 = 8\\), \\(x_2 = 2 + 2 = 4\\).",
+    explanation: "$$x_0 = \\frac{A_1 x_1 + A_2 x_2}{A_1 + A_2} = \\frac{12(1) + 8(4)}{12 + 8} = \\frac{12 + 32}{20} = \\frac{44}{20} = 2,2\\text{ cm}$$"
+  },
+  {
+    no: 11, tp: 2, bentuk: "PG", sulit: "Sedang",
+    text: "Sebuah pelat segitiga siku-siku homogen memiliki titik sudut di \\((0,0)\\), \\((6,0)\\), dan \\((0,9)\\) dalam satuan cm. Koordinat titik berat \\((x_0, y_0)\\) pelat segitiga tersebut adalah...",
+    options: ["\\((2\\text{ cm}, 3\\text{ cm})\\)", "\\((3\\text{ cm}, 4,5\\text{ cm})\\)", "\\((4\\text{ cm}, 6\\text{ cm})\\)", "\\((1,5\\text{ cm}, 3\\text{ cm})\\)", "\\((2\\text{ cm}, 4,5\\text{ cm})\\)"],
+    answer: 0,
+    hint: "Titik berat segitiga berada pada \\(1/3\\) dari alas dan \\(1/3\\) dari sisi tegaknya.",
+    explanation: "\\(x_0 = \\frac{1}{3} \\times 6 = 2\\text{ cm}\\) dan \\(y_0 = \\frac{1}{3} \\times 9 = 3\\text{ cm}\\). Jadi koordinatnya \\((2\\text{ cm}, 3\\text{ cm})\\)."
+  },
+  {
+    no: 12, tp: 3, bentuk: "PG", sulit: "Mudah",
+    text: "Seorang penyelam mengamati terumbu karang di perairan NTT pada kedalaman \\(15\\text{ m}\\) di bawah permukaan laut. Jika massa jenis air laut \\(1.020\\text{ kg/m}^3\\) dan \\(g = 10\\text{ m/s}^2\\), tekanan hidrostatis yang dialami penyelam adalah...",
+    options: ["\\(15,3\\text{ kPa}\\)", "\\(68,0\\text{ kPa}\\)", "\\(102,0\\text{ kPa}\\)", "\\(153,0\\text{ kPa}\\)", "\\(1.530\\text{ kPa}\\)"],
+    answer: 3,
+    hint: "Gunakan \\(P_h = \\rho g h\\), lalu bagi 1.000 untuk mengubah Pa menjadi kPa.",
+    explanation: "$$P_h = \\rho g h = 1.020 \\times 10 \\times 15 = 153.000\\text{ Pa} = 153,0\\text{ kPa}$$"
+  },
+  {
+    no: 13, tp: 3, bentuk: "PG", sulit: "Mudah",
+    text: "Sebuah dongkrak hidrolik di bengkel Ruteng memiliki luas penampang pengisap kecil \\(20\\text{ cm}^2\\) dan pengisap besar \\(500\\text{ cm}^2\\). Untuk mengangkat mobil seberat \\(15.000\\text{ N}\\), gaya tekan minimal yang harus diberikan pada pengisap kecil adalah...",
+    options: ["\\(300\\text{ N}\\)", "\\(450\\text{ N}\\)", "\\(600\\text{ N}\\)", "\\(750\\text{ N}\\)", "\\(3.000\\text{ N}\\)"],
+    answer: 2,
+    hint: "Terapkan Hukum Pascal: \\(F_1 / A_1 = F_2 / A_2\\).",
+    explanation: "$$F_1 = F_2 \\times \\frac{A_1}{A_2} = 15.000 \\times \\frac{20}{500} = 15.000 \\times 0,04 = 600\\text{ N}$$"
+  },
+  {
+    no: 14, tp: 3, bentuk: "PG", sulit: "Sedang",
+    text: "Sebuah balok kayu bermassa jenis \\(0,75\\text{ g/cm}^3\\) mengapung di air sungai yang massa jenisnya \\(1,0\\text{ g/cm}^3\\). Bagian volume balok kayu yang <strong>muncul</strong> di atas permukaan air adalah...",
+    options: ["\\(15\\%\\)", "\\(25\\%\\)", "\\(50\\%\\)", "\\(75\\%\\)", "\\(85\\%\\)"],
+    answer: 1,
+    hint: "Volume tercelup = \\(\\rho_{\\text{kayu}}/\\rho_{\\text{air}}\\); volume muncul = \\(1 - \\text{volume tercelup}\\).",
+    explanation: "Fraksi tercelup \\(= \\frac{0,75}{1,0} = 0,75 = 75\\%\\). Maka bagian yang muncul di permukaan adalah \\(100\\% - 75\\% = 25\\%\\)."
+  },
+  {
+    no: 15, tp: 3, bentuk: "PG", sulit: "Sedang",
+    text: "Sebuah batu sungai ditimbang di udara menunjukkan berat \\(30\\text{ N}\\). Ketika seluruh bagian batu dicelupkan ke dalam air (\\(\\rho_{\\text{air}} = 1.000\\text{ kg/m}^3\\)), berat semunya terbaca \\(20\\text{ N}\\). Massa jenis batu sungai tersebut adalah...",
+    options: ["\\(1.500\\text{ kg/m}^3\\)", "\\(2.000\\text{ kg/m}^3\\)", "\\(2.500\\text{ kg/m}^3\\)", "\\(3.000\\text{ kg/m}^3\\)", "\\(3.500\\text{ kg/m}^3\\)"],
+    answer: 3,
+    hint: "Gaya apung \\(F_A = w_{\\text{udara}} - w_{\\text{air}}\\), dan \\(\\rho_{\\text{batu}} = \\frac{w_{\\text{udara}}}{F_A} \\rho_{\\text{air}}\\).",
+    explanation: "\\(F_A = 30 - 20 = 10\\text{ N}\\). Volume batu \\(V = \\frac{F_A}{\\rho_{\\text{air}} g} = \\frac{10}{1000 \\times 10} = 10^{-3}\\text{ m}^3\\). Massa batu \\(m = 3\\text{ kg}\\), sehingga \\(\\rho_{\\text{batu}} = \\frac{3}{10^{-3}} = 3.000\\text{ kg/m}^3\\)."
+  },
+  {
+    no: 16, tp: 3, bentuk: "PG", sulit: "Sulit",
+    text: "Ke dalam pipa U yang mula-mula berisi air (\\(\\rho_{\\text{air}} = 1\\text{ g/cm}^3\\)) dituangkan minyak (\\(\\rho_{\\text{minyak}} = 0,8\\text{ g/cm}^3\\)) pada kaki kiri hingga tinggi kolom minyak mencapai \\(10\\text{ cm}\\). Selisih tinggi permukaan air dan minyak di kedua kaki pipa U adalah...",
+    options: ["\\(1,0\\text{ cm}\\)", "\\(2,0\\text{ cm}\\)", "\\(4,0\\text{ cm}\\)", "\\(8,0\\text{ cm}\\)", "\\(10,0\\text{ cm}\\)"],
+    answer: 1,
+    hint: "Cari tinggi kolom air \\(h_{\\text{air}}\\) dari \\(\\rho_{\\text{air}} h_{\\text{air}} = \\rho_{\\text{minyak}} h_{\\text{minyak}}\\), lalu hitung \\(\\Delta h = h_{\\text{minyak}} - h_{\\text{air}}\\).",
+    explanation: "\\(1 \\times h_{\\text{air}} = 0,8 \\times 10 \\implies h_{\\text{air}} = 8\\text{ cm}\\). Selisih tinggi permukaan di kedua kaki adalah \\(\\Delta h = 10\\text{ cm} - 8\\text{ cm} = 2,0\\text{ cm}\\)."
+  },
+  {
+    no: 17, tp: 3, bentuk: "PG", sulit: "Mudah",
+    text: "Sebuah selang irigasi kebun mengalirkan air dengan debit tetap \\(2,5\\text{ liter/sekon}\\). Waktu yang diperlukan untuk mengisi penuh bak penampung berkapasitas \\(600\\text{ liter}\\) adalah...",
+    options: ["2 menit", "3 menit", "4 menit", "5 menit", "6 menit"],
+    answer: 2,
+    hint: "Gunakan \\(t = V / Q\\), lalu bagi 60 untuk mengubah sekon ke menit.",
+    explanation: "\\(t = \\frac{V}{Q} = \\frac{600\\text{ liter}}{2,5\\text{ liter/s}} = 240\\text{ sekon} = 4\\text{ menit}\\)."
+  },
+  {
+    no: 18, tp: 3, bentuk: "PG", sulit: "Sedang",
+    text: "Air mengalir di dalam pipa irigasi berdiameter \\(6\\text{ cm}\\) dengan kelajuan \\(2\\text{ m/s}\\). Pipa tersebut kemudian menyempit hingga berdiameter \\(3\\text{ cm}\\). Kelajuan air pada bagian pipa yang menyempit adalah...",
+    options: ["\\(1\\text{ m/s}\\)", "\\(4\\text{ m/s}\\)", "\\(6\\text{ m/s}\\)", "\\(8\\text{ m/s}\\)", "\\(12\\text{ m/s}\\)"],
+    answer: 3,
+    hint: "Gunakan persamaan kontinuitas dengan perbandingan kuadrat diameter: \\(d_1^2 v_1 = d_2^2 v_2\\).",
+    explanation: "$$v_2 = v_1 \\left(\\frac{d_1}{d_2}\\right)^2 = 2 \\times \\left(\\frac{6}{3}\\right)^2 = 2 \\times 4 = 8\\text{ m/s}$$"
+  },
+  {
+    no: 19, tp: 3, bentuk: "PG", sulit: "Sulit",
+    text: "Sebuah tangki air berdiri di atas tanah dengan tinggi permukaan air \\(3,2\\text{ m}\\) dari tanah. Pada dinding tangki terdapat lubang kebocoran kecil pada ketinggian \\(0,8\\text{ m}\\) dari tanah. Jarak jatuh semburan air mendatar di tanah dari kaki tangki adalah...",
+    options: ["\\(1,6\\text{ m}\\)", "\\(2,4\\text{ m}\\)", "\\(2,77\\text{ m}\\)", "\\(3,2\\text{ m}\\)", "\\(4,8\\text{ m}\\)"],
+    answer: 2,
+    hint: "Tentukan \\(h_1 = 3,2 - 0,8 = 2,4\\text{ m}\\) dan \\(h_2 = 0,8\\text{ m}\\), lalu hitung \\(X = 2\\sqrt{h_1 h_2}\\).",
+    explanation: "$$h_1 = 3,2 - 0,8 = 2,4\\text{ m}, \\quad h_2 = 0,8\\text{ m}$$ $$X = 2\\sqrt{2,4 \\times 0,8} = 2\\sqrt{1,92} \\approx 2 \\times 1,385 = 2,77\\text{ m}$$"
+  },
+  {
+    no: 20, tp: 3, bentuk: "PG", sulit: "Sedang",
+    text: "Air (\\(\\rho = 1.000\\text{ kg/m}^3\\)) mengalir pada pipa mendatar dari bagian lebar berkecepatan \\(2\\text{ m/s}\\) dan tekanan \\(80\\text{ kPa}\\) menuju bagian menyempit dengan kecepatan \\(6\\text{ m/s}\\). Tekanan air pada bagian pipa yang menyempit adalah...",
+    options: ["\\(48\\text{ kPa}\\)", "\\(64\\text{ kPa}\\)", "\\(72\\text{ kPa}\\)", "\\(96\\text{ kPa}\\)", "\\(112\\text{ kPa}\\)"],
+    answer: 1,
+    hint: "Pada pipa mendatar: \\(P_2 = P_1 - \\frac{1}{2}\\rho(v_2^2 - v_1^2)\\).",
+    explanation: "$$P_2 = 80.000 - \\frac{1}{2}(1000)(6^2 - 2^2) = 80.000 - 500(32) = 80.000 - 16.000 = 64.000\\text{ Pa} = 64\\text{ kPa}$$"
+  },
+  {
+    no: 21, tp: 4, bentuk: "PG", sulit: "Mudah",
+    text: "Ketika seutas tali digetarkan naik turun secara periodik, terbentuk bukit dan lembah yang merambat sepanjang tali. Gelombang pada tali ini termasuk gelombang transversal karena...",
+    options: [
+      "Memerlukan medium zat padat untuk merambat.",
+      "Arah getar partikel tali tegak lurus terhadap arah rambat gelombang.",
+      "Arah getar partikel tali sejajar dengan arah rambat gelombang.",
+      "Amplitudonya selalu berkurang seiring bertambahnya jarak.",
+      "Frekuensinya selalu lebih besar dari 20 Hz."
+    ],
+    answer: 1,
+    hint: "Bedakan definisi gelombang transversal (tegak lurus) dan longitudinal (sejajar).",
+    explanation: "Gelombang transversal adalah gelombang yang arah getaran partikel mediumnya tegak lurus terhadap arah perambatan gelombangnya."
+  },
+  {
+    no: 22, tp: 4, bentuk: "PG", sulit: "Sedang",
+    text: "Suatu gelombang berjalan memiliki persamaan simpangan \\(y = 0,05 \\sin(12\\pi t - 3\\pi x)\\) dengan \\(x\\) dan \\(y\\) dalam meter serta \\(t\\) dalam sekon. Cepat rambat gelombang tersebut adalah...",
+    options: ["\\(0,25\\text{ m/s}\\)", "\\(3,0\\text{ m/s}\\)", "\\(4,0\\text{ m/s}\\)", "\\(12,0\\text{ m/s}\\)", "\\(36,0\\text{ m/s}\\)"],
+    answer: 2,
+    hint: "Bandingkan dengan \\(y = A \\sin(\\omega t - kx)\\), lalu gunakan \\(v = \\omega / k\\).",
+    explanation: "\\(\\omega = 12\\pi\\text{ rad/s}\\) dan \\(k = 3\\pi\\text{ m}^{-1}\\). Maka \\(v = \\frac{\\omega}{k} = \\frac{12\\pi}{3\\pi} = 4,0\\text{ m/s}\\)."
+  },
+  {
+    no: 23, tp: 4, bentuk: "PG", sulit: "Sedang",
+    text: "Gelombang permukaan air laut bergerak dari perairan dangkal menuju perairan dalam sehingga mengalami pembiasan. Besaran gelombang yang mengalami perubahan saat memasuki perairan dalam adalah...",
+    options: [
+      "Frekuensi membesar, panjang gelombang tetap",
+      "Frekuensi mengecil, cepat rambat membesar",
+      "Cepat rambat membesar dan panjang gelombang membesar, sedangkan frekuensi tetap",
+      "Cepat rambat mengecil dan panjang gelombang mengecil, sedangkan periode membesar",
+      "Semua besaran gelombang (frekuensi, cepat rambat, dan panjang gelombang) tetap"
+    ],
+    answer: 2,
+    hint: "Pada pembiasan gelombang, frekuensi tidak pernah berubah, dan gelombang bergerak lebih cepat di air dalam.",
+    explanation: "Di perairan dalam, cepat rambat gelombang air meningkat (\\(v_2 > v_1\\)). Karena frekuensi \\(f\\) tetap dan \\(v = \\lambda f\\), maka panjang gelombang \\(\\lambda\\) juga ikut membesar."
+  },
+  {
+    no: 24, tp: 5, bentuk: "PG", sulit: "Sedang",
+    text: "Sebuah mesin penggiling kopi menghasilkan bunyi dengan taraf intensitas \\(85\\text{ dB}\\) pada jarak \\(3\\text{ m}\\). Taraf intensitas bunyi mesin tersebut pada jarak \\(30\\text{ m}\\) adalah...",
+    options: ["\\(45\\text{ dB}\\)", "\\(55\\text{ dB}\\)", "\\(65\\text{ dB}\\)", "\\(75\\text{ dB}\\)", "\\(85\\text{ dB}\\)"],
+    answer: 2,
+    hint: "Jarak meningkat 10 kali lipat (3 m ke 30 m), gunakan \\(TI_2 = TI_1 - 20\\log(r_2/r_1)\\).",
+    explanation: "$$TI_2 = 85 - 20\\log\\left(\\frac{30}{3}\\right) = 85 - 20(1) = 65\\text{ dB}$$"
+  },
+
+  // --- BAGIAN B: PILIHAN GANDA KOMPLEKS (25-32) ---
+  {
+    no: 25, tp: 1, bentuk: "PGK", sulit: "Sedang",
+    text: "Dua karung beras masing-masing bermassa \\(m_1 = 6\\text{ kg}\\) dan \\(m_2 = 4\\text{ kg}\\) dihubungkan dengan tali ringan melalui katrol licin (massa katrol diabaikan, \\(g = 10\\text{ m/s}^2\\)). Pilihlah <strong>semua</strong> pernyataan yang benar mengenai sistem tersebut!",
+    options: [
+      "Percepatan gerak kedua karung beras sebesar \\(2\\text{ m/s}^2\\).",
+      "Karung \\(m_1\\) bergerak dipercepat ke bawah, sedangkan \\(m_2\\) dipercepat ke atas.",
+      "Besar tegangan tali di kedua sisi katrol berbeda karena massa karung berbeda.",
+      "Besar tegangan tali pada sistem tersebut adalah \\(48\\text{ N}\\)."
+    ],
+    answers: [0, 1, 3],
+    hint: "Hitung \\(a = \\frac{(m_1-m_2)g}{m_1+m_2}\\) dan \\(T = m_2(g+a)\\). Ingat: katrol licin tak bermassa membuat tegangan tali sama di kedua sisi.",
+    explanation: "(1) Benar: \\(a = \\frac{(6-4)10}{6+4} = 2\\text{ m/s}^2\\). (2) Benar: \\(m_1 > m_2\\) sehingga \\(m_1\\) turun dan \\(m_2\\) naik. (3) Salah: katrol licin tanpa massa memiliki tegangan tali sama di kedua sisi. (4) Benar: \\(T = 4(10 + 2) = 48\\text{ N}\\)."
+  },
+  {
+    no: 26, tp: 2, bentuk: "PGK", sulit: "Sulit",
+    text: "Seorang penari sedang berputar di atas lantai es yang sangat licin dengan kedua tangan terentang lebar. Kemudian ia melipat kedua tangannya rapat ke dada tanpa ada torsi luar yang bekerja. Pilihlah <strong>semua</strong> pernyataan yang tepat!",
+    options: [
+      "Momen inersia penari berkurang karena distribusi massa mendekati sumbu putar.",
+      "Momentum sudut total penari tetap konstan selama proses melipat tangan.",
+      "Kecepatan sudut (\\(\\omega\\)) putaran penari meningkat secara signifikan.",
+      "Energi kinetik rotasi penari tetap konstan karena tidak ada torsi luar."
+    ],
+    answers: [0, 1, 2],
+    hint: "Gunakan \\(L = I\\omega = \\text{konstan}\\), dan periksa rumus \\(EK_{\\text{rot}} = \\frac{1}{2}I\\omega^2 = \\frac{L^2}{2I}\\).",
+    explanation: "(1) Benar: \\(I\\) mengecil. (2) Benar: \\(\\sum \\tau_{\\text{luar}} = 0 \\implies L\\) kekal. (3) Benar: karena \\(I\\) turun dan \\(I\\omega\\) tetap, \\(\\omega\\) naik. (4) Salah: \\(EK_{\\text{rot}} = \\frac{L^2}{2I}\\), karena \\(I\\) mengecil maka \\(EK_{\\text{rot}}\\) justru bertambah (berasal dari usaha otot penari)."
+  },
+  {
+    no: 27, tp: 2, bentuk: "PGK", sulit: "Mudah",
+    text: "Rumah adat Mbaru Niang di Wae Rebo berbentuk kerucut dengan bagian dasar yang lebar dan struktur atap simetris menuju puncak. Berdasarkan konsep kesetimbangan benda tegar dan stabilitas, pilihlah <strong>semua</strong> pernyataan yang benar!",
+    options: [
+      "Kesetimbangan stabil terjadi jika benda kembali ke posisi semula setelah diberi gangguan kecil.",
+      "Semakin rendah letak titik berat suatu bangunan, semakin tinggi tingkat kestabilannya.",
+      "Alas tumpuan yang luas memperbesar daerah lintasan garis berat sehingga tidak mudah terguling.",
+      "Kesetimbangan labil ditandai dengan naiknya titik berat benda ketika diberi gangguan kecil."
+    ],
+    answers: [0, 1, 2],
+    hint: "Ingat ciri 3 jenis kesetimbangan: stabil (titik berat naik saat diganggu), labil (titik berat turun saat diganggu), netral (titik berat tetap).",
+    explanation: "(1), (2), dan (3) Benar sesuai prinsip stabilitas benda tegar. (4) Salah: pada kesetimbangan labil, gangguan kecil justru menurunkan posisi titik beratnya sehingga benda roboh."
+  },
+  {
+    no: 28, tp: 3, bentuk: "PGK", sulit: "Sedang",
+    text: "Dalam percobaan mengamati perilaku zat cair pada pipa kapiler kaca, siswa membandingkan air dan air raksa. Pilihlah <strong>semua</strong> pernyataan yang benar tentang tegangan permukaan, kapilaritas, dan viskositas!",
+    options: [
+      "Permukaan air di dalam pipa kapiler lebih tinggi daripada permukaan air di luar pipa karena adhesi lebih besar daripada kohesi.",
+      "Permukaan air raksa di dalam pipa kapiler berbentuk meniskus cembung dan mengalami penurunan permukaan.",
+      "Kenaikan zat cair dalam pipa kapiler berbanding terbalik dengan jari-jari pipa kapiler.",
+      "Viskositas (kekentalan) zat cair umumnya meningkat apabila suhu zat cair dinaikkan."
+    ],
+    answers: [0, 1, 2],
+    hint: "Rumus kapilaritas: \\(h = \\frac{2\\gamma \\cos\\theta}{\\rho g r}\\). Bagaimana kekentalan madu atau oli jika dipanaskan?",
+    explanation: "(1), (2), dan (3) Benar sesuai teori kapilaritas dan sudut kontak. (4) Salah: jika suhu dinaikkan, zat cair menjadi lebih encer sehingga viskositasnya menurun."
+  },
+  {
+    no: 29, tp: 3, bentuk: "PGK", sulit: "Sedang",
+    text: "Asas kontinuitas dan hukum Bernoulli banyak diterapkan dalam teknologi seperti sayap pesawat terbang dan alat penyemprot cairan. Pilihlah <strong>semua</strong> pernyataan yang benar!",
+    options: [
+      "Gaya angkat sayap pesawat muncul karena kelajuan udara di sisi atas sayap lebih besar daripada sisi bawah.",
+      "Tekanan udara di bagian bawah sayap pesawat lebih besar daripada tekanan udara di bagian atas sayap.",
+      "Pada alat penyemprot nyamuk/parfum, udara berkecepatan tinggi di ujung pipa menyebabkan tekanan turun sehingga cairan terisap naik.",
+      "Semakin besar luas penampang pipa horizontal, semakin besar kelajuan aliran fluida di dalamnya."
+    ],
+    answers: [0, 1, 2],
+    hint: "Ingat: kecepatan tinggi = tekanan rendah; luas penampang besar = kecepatan kecil.",
+    explanation: "(1), (2), dan (3) Benar sesuai penerapan hukum Bernoulli. (4) Salah: berdasarkan asas kontinuitas \\(A_1 v_1 = A_2 v_2\\), luas penampang besar justru menghasilkan kelajuan kecil."
+  },
+  {
+    no: 30, tp: 4, bentuk: "PGK", sulit: "Sedang",
+    text: "Perhatikan berbagai gejala fisis gelombang berikut: polarisasi, difraksi, interferensi, dan dispersi. Pilihlah <strong>semua</strong> pernyataan yang benar mengenai fenomena gelombang tersebut!",
+    options: [
+      "Difraksi adalah peristiwa pelenturan gelombang saat melewati celah sempit atau penghalang.",
+      "Interferensi konstruktif terjadi apabila dua gelombang bertemu dengan fase yang sama sehingga saling menguatkan.",
+      "Polarisasi dapat terjadi pada gelombang bunyi di udara karena bunyi merambat ke segala arah.",
+      "Dispersi adalah penguraian gelombang polikromatik menjadi komponen monokromatik akibat perbedaan indeks bias."
+    ],
+    answers: [0, 1, 3],
+    hint: "Gelombang bunyi di udara adalah gelombang longitudinal. Apakah gelombang longitudinal bisa dipolarisasikan?",
+    explanation: "(1), (2), dan (4) Benar. (3) Salah: polarisasi hanya dapat terjadi pada gelombang transversal, sedangkan bunyi di udara adalah gelombang longitudinal."
+  },
+  {
+    no: 31, tp: 5, bentuk: "PGK", sulit: "Mudah",
+    text: "Sebuah ambulans membunyikan sirene melintasi seorang pengamat yang berdiri diam di pinggir jalan. Berdasarkan konsep Efek Doppler, pilihlah <strong>semua</strong> pernyataan yang benar!",
+    options: [
+      "Saat ambulans bergerak mendekati pengamat, frekuensi bunyi yang terdengar lebih tinggi daripada frekuensi asli sirene.",
+      "Saat ambulans bergerak menjauhi pengamat, panjang gelombang bunyi yang diterima pengamat menjadi lebih pendek.",
+      "Jika ambulans dan pengamat bergerak searah dengan kecepatan yang sama, frekuensi yang didengar sama dengan frekuensi sumber.",
+      "Perubahan frekuensi pada efek Doppler disebabkan oleh perubahan jarak titik sumber gelombang yang dipancarkan tiap satuan waktu."
+    ],
+    answers: [0, 2, 3],
+    hint: "Saat sumber menjauh, muka gelombang merenggang sehingga \\(\\lambda\\) membesar dan \\(f\\) mengecil.",
+    explanation: "(1), (3), dan (4) Benar. (2) Salah: saat ambulans menjauh, muka gelombang meregang sehingga panjang gelombang yang diterima lebih panjang dan frekuensinya lebih rendah."
+  },
+  {
+    no: 32, tp: 5, bentuk: "PGK", sulit: "Sedang",
+    text: "Perhatikan data cepat rambat bunyi pada beberapa medium berikut: Udara (\\(20^\\circ\\text{C}\\)) = \\(343\\text{ m/s}\\); Air = \\(1.480\\text{ m/s}\\); Aluminium = \\(5.100\\text{ m/s}\\); Baja = \\(5.960\\text{ m/s}\\). Pilihlah <strong>semua</strong> kesimpulan yang tepat berdasarkan data tersebut!",
+    options: [
+      "Bunyi merambat paling cepat pada medium zat padat karena kerapatan dan kekakuan (modulus elastisitas) partikelnya tinggi.",
+      "Untuk menempuh jarak \\(1.480\\text{ m}\\), bunyi di dalam air membutuhkan waktu \\(1\\text{ sekon}\\).",
+      "Bunyi dapat merambat di ruang hampa udara dengan kelajuan lebih tinggi daripada di baja.",
+      "Cepat rambat bunyi di dalam baja lebih dari 17 kali lipat cepat rambat bunyi di udara."
+    ],
+    answers: [0, 1, 3],
+    hint: "Bunyi adalah gelombang mekanik. Bandingkan \\(5960 / 343 \\approx 17,37\\).",
+    explanation: "(1), (2), dan (4) Benar. (3) Salah: bunyi adalah gelombang mekanik sehingga sama sekali tidak dapat merambat di ruang hampa udara."
+  },
+
+  // --- BAGIAN C: BENAR-SALAH (33-40) ---
+  {
+    no: 33, tp: 2, bentuk: "BS", sulit: "Sulit",
+    text: "Sebuah ember berisi air ditimba dari sumur menggunakan tali yang dililitkan pada katrol berbentuk silinder pejal bermassa \\(M\\) dan berjari-jari \\(R\\) (katrol ikut berputar tanpa gesekan poros). Tentukan nilai kebenaran setiap pernyataan berikut!",
+    statements: [
+      { text: "Momen inersia katrol silinder pejal memengaruhi besar percepatan turunnya ember saat dilepaskan.", correct: true },
+      { text: "Besar gaya tegangan tali yang menarik pinggiran katrol sama persis dengan berat ember dan air di dalamnya saat sistem bergerak dipercepat.", correct: false },
+      { text: "Resultan momen gaya yang memutar katrol berasal dari gaya tegangan tali dikalikan jari-jari katrol (\\(\\tau = T \\cdot R\\)).", correct: true }
+    ],
+    hint: "Pada ember yang turun dipercepat: \\(w - T = m a\\), sehingga \\(T < w\\). Dan untuk katrol: \\(\\tau = T R = I \\alpha\\).",
+    explanation: "(1) Benar: percepatan sistem \\(a = \\frac{mg}{m + \\frac{1}{2}M}\\), bergantung pada massa/momen inersia katrol. (2) Salah: karena ember dipercepat ke bawah, \\(T = m(g - a) < w\\). (3) Benar: tegangan tali bekerja menyinggung tepi katrol sejauh \\(R\\) dari poros."
+  },
+  {
+    no: 34, tp: 2, bentuk: "BS", sulit: "Sulit",
+    text: "Seorang pedagang di Pasar Ruteng memikul dua keranjang di kedua ujung batang pikulan homogen sepanjang \\(1,5\\text{ m}\\). Keranjang depan bermassa \\(12\\text{ kg}\\) dan keranjang belakang bermassa \\(8\\text{ kg}\\). Tentukan kebenaran pernyataan berikut!",
+    statements: [
+      { text: "Agar pikulan setimbang mendatar, bahu pedagang (titik tumpu) harus diletakkan lebih dekat ke keranjang bermassa 12 kg.", correct: true },
+      { text: "Jika massa batang pikulan diabaikan, titik tumpu harus berada pada jarak 0,6 m dari keranjang bermassa 12 kg.", correct: true },
+      { text: "Besar gaya tekan batang pikulan pada bahu pedagang sama dengan selisih berat kedua keranjang.", correct: false }
+    ],
+    hint: "Syarat torsi: \\(w_1 x_1 = w_2 x_2 \\implies 12 x = 8(1,5 - x)\\). Syarat gaya vertikal: \\(N = w_1 + w_2\\).",
+    explanation: "(1) Benar: beban lebih berat butuh lengan gaya lebih pendek. (2) Benar: \\(12x = 8(1,5 - x) \\implies 20x = 12 \\implies x = 0,6\\text{ m}\\). (3) Salah: gaya tekan pada bahu adalah jumlah seluruh gaya ke bawah (\\(w_1 + w_2 + w_{\\text{batang}}\\))."
+  },
+  {
+    no: 35, tp: 3, bentuk: "BS", sulit: "Sulit",
+    text: "Sebuah perahu nelayan terapung di laut dan kemudian diisi muatan ikan hasil tangkapan hingga sebagian lambung perahu turun lebih dalam tetapi tidak tenggelam. Evaluasilah pernyataan berikut!",
+    statements: [
+      { text: "Setelah diisi muatan ikan, gaya apung (gaya Archimedes) yang bekerja pada perahu menjadi lebih besar daripada saat perahu kosong.", correct: true },
+      { text: "Saat perahu terapung dalam keadaan setimbang, besar gaya apung selalu sama dengan berat total perahu beserta muatannya.", correct: true },
+      { text: "Jika perahu yang sama berpindah dari air laut ke muara sungai berair tawar dengan muatan tetap, bagian lambung perahu yang tercelup akan berkurang.", correct: false }
+    ],
+    hint: "Ingat syarat terapung: \\(F_A = w_{\\text{total}}\\) dan \\(V_{\\text{celup}} = \\frac{m_{\\text{total}}}{\\rho_{\\text{fluida}}}\\).",
+    explanation: "(1) Benar: berat total bertambah sehingga gaya apung penyeimbangnya ikut bertambah. (2) Benar: syarat benda terapung adalah \\(F_A = w_{\\text{total}}\\). (3) Salah: massa jenis air tawar lebih kecil dari air laut (\\(\\rho_{\\text{tawar}} < \\rho_{\\text{laut}}\\)), sehingga volume tercelup justru semakin besar."
+  },
+  {
+    no: 36, tp: 3, bentuk: "BS", sulit: "Sedang",
+    text: "Perhatikan data hasil percobaan pengukuran tekanan hidrostatis di dalam sebuah tangki berisi zat cair (\\(g = 10\\text{ m/s}^2\\)): kedalaman \\(0,5\\text{ m} \\to 4.000\\text{ Pa}\\); kedalaman \\(1,0\\text{ m} \\to 8.000\\text{ Pa}\\); kedalaman \\(1,5\\text{ m} \\to 12.000\\text{ Pa}\\). Tentukan kebenaran pernyataan berikut!",
+    statements: [
+      { text: "Tekanan hidrostatis berbanding lurus dengan kedalaman titik ukur dari permukaan zat cair.", correct: true },
+      { text: "Massa jenis zat cair yang digunakan dalam percobaan tersebut adalah \\(800\\text{ kg/m}^3\\).", correct: true },
+      { text: "Pada kedalaman \\(2,5\\text{ m}\\), tekanan hidrostatis zat cair tersebut sebesar \\(16.000\\text{ Pa}\\).", correct: false }
+    ],
+    hint: "Hitung \\(\\rho = \\frac{P_h}{g h} = \\frac{4000}{10 \\times 0,5}\\), lalu hitung tekanan pada \\(h = 2,5\\text{ m}\\).",
+    explanation: "(1) Benar: setiap kedalaman naik 0,5 m, tekanan naik konstan 4.000 Pa. (2) Benar: \\(\\rho = \\frac{8000}{10 \\times 1,0} = 800\\text{ kg/m}^3\\). (3) Salah: pada \\(h = 2,5\\text{ m}\\), \\(P_h = 800 \\times 10 \\times 2,5 = 20.000\\text{ Pa}\\)."
+  },
+  {
+    no: 37, tp: 3, bentuk: "BS", sulit: "Sulit",
+    text: "Sistem distribusi air bersih desa mengalirkan air melalui pipa mendatar A (luas penampang \\(40\\text{ cm}^2\\)) yang tersambung langsung ke pipa mendatar B (luas penampang \\(10\\text{ cm}^2\\)). Evaluasilah pernyataan berikut!",
+    statements: [
+      { text: "Debit aliran air yang melewati pipa B sama dengan debit aliran air yang melewati pipa A.", correct: true },
+      { text: "Kelajuan aliran air di pipa B adalah 4 kali kelajuan aliran air di pipa A.", correct: true },
+      { text: "Tekanan hidrostatis/dinamis air di dalam pipa B lebih tinggi daripada di dalam pipa A.", correct: false }
+    ],
+    hint: "Gunakan kontinuitas \\(A_A v_A = A_B v_B\\) dan Bernoulli pada pipa mendatar.",
+    explanation: "(1) Benar: kekekalan massa fluida tak termampatkan membuat debit \\(Q_A = Q_B\\). (2) Benar: \\(v_B = \\frac{40}{10} v_A = 4 v_A\\). (3) Salah: karena \\(v_B > v_A\\) pada ketinggian yang sama, hukum Bernoulli menyatakan \\(P_B < P_A\\)."
+  },
+  {
+    no: 38, tp: 4, bentuk: "BS", sulit: "Sedang",
+    text: "Sebuah gelombang mekanik merambat pada tali dengan frekuensi \\(5\\text{ Hz}\\) dan jarak antara dua puncak gelombang yang berdekatan adalah \\(0,6\\text{ m}\\). Tentukan kebenaran pernyataan berikut!",
+    statements: [
+      { text: "Periode getaran gelombang tersebut adalah \\(0,2\\text{ sekon}\\).", correct: true },
+      { text: "Cepat rambat gelombang pada tali tersebut adalah \\(3,0\\text{ m/s}\\).", correct: true },
+      { text: "Jarak antara satu puncak dan satu lembah gelombang yang berdekatan adalah \\(0,6\\text{ m}\\).", correct: false }
+    ],
+    hint: "Jarak antar dua puncak berdekatan = \\(1\\lambda\\); jarak puncak ke lembah berdekatan = \\(\\frac{1}{2}\\lambda\\).",
+    explanation: "(1) Benar: \\(T = 1/f = 1/5 = 0,2\\text{ s}\\). (2) Benar: \\(v = \\lambda f = 0,6 \\times 5 = 3,0\\text{ m/s}\\). (3) Salah: jarak puncak ke lembah berdekatan adalah \\(\\frac{1}{2}\\lambda = 0,3\\text{ m}\\)."
+  },
+  {
+    no: 39, tp: 5, bentuk: "BS", sulit: "Sulit",
+    text: "Sebuah ambulans membunyikan sirene berfrekuensi \\(700\\text{ Hz}\\) bergerak dengan kelajuan \\(20\\text{ m/s}\\) melewati seorang pengendara motor yang berhenti di tepi jalan (\\(v_{\\text{bunyi}} = 340\\text{ m/s}\\)). Evaluasilah pernyataan berikut!",
+    statements: [
+      { text: "Saat ambulans bergerak mendekati pengendara motor, frekuensi yang terdengar adalah \\(743,75\\text{ Hz}\\).", correct: true },
+      { text: "Saat ambulans telah melewati dan bergerak menjauhi pengendara motor, frekuensi yang terdengar turun menjadi \\(661,1\\text{ Hz}\\).", correct: true },
+      { text: "Selisih frekuensi yang didengar saat ambulans mendekat dan menjauh kurang dari \\(50\\text{ Hz}\\).", correct: false }
+    ],
+    hint: "Hitung \\(f_{\\text{dekat}} = \\frac{340}{340-20}(700)\\) dan \\(f_{\\text{jauh}} = \\frac{340}{340+20}(700)\\).",
+    explanation: "(1) Benar: \\(f_{\\text{dekat}} = \\frac{340}{320} \\times 700 = 743,75\\text{ Hz}\\). (2) Benar: \\(f_{\\text{jauh}} = \\frac{340}{360} \\times 700 \\approx 661,1\\text{ Hz}\\). (3) Salah: selisihnya \\(743,75 - 661,1 = 82,65\\text{ Hz}\\) (lebih dari 50 Hz)."
+  },
+  {
+    no: 40, tp: 5, bentuk: "BS", sulit: "Sulit",
+    text: "Sebuah pengeras suara di pasar menghasilkan intensitas bunyi \\(10^{-5}\\text{ W/m}^2\\) pada jarak \\(5\\text{ m}\\) (intensitas ambang \\(I_0 = 10^{-12}\\text{ W/m}^2\\)). Evaluasilah pernyataan berikut!",
+    statements: [
+      { text: "Taraf intensitas bunyi yang dihasilkan satu pengeras suara pada jarak \\(5\\text{ m}\\) adalah \\(70\\text{ dB}\\).", correct: true },
+      { text: "Jika dinyalakan 10 pengeras suara identik secara bersamaan pada tempat yang sama, taraf intensitas total menjadi \\(80\\text{ dB}\\).", correct: true },
+      { text: "Pada jarak \\(10\\text{ m}\\) dari satu pengeras suara, intensitas bunyinya menjadi setengah dari intensitas pada jarak \\(5\\text{ m}\\).", correct: false }
+    ],
+    hint: "\\(TI = 10\\log(10^{-5}/10^{-12})\\). Ingat intensitas berbanding terbalik dengan kuadrat jarak (\\(I \\propto 1/r^2\\)).",
+    explanation: "(1) Benar: \\(TI = 10\\log(10^7) = 70\\text{ dB}\\). (2) Benar: \\(TI_{10} = 70 + 10\\log(10) = 80\\text{ dB}\\). (3) Salah: jarak menjadi 2 kali lipat membuat intensitas menjadi \\(\\frac{1}{2^2} = \\frac{1}{4}\\) kali semula."
+  }
+];
+
+// ============================================================================
+// STATE & LOCALSTORAGE MANAGEMENT
+// ============================================================================
+const STORAGE_KEY = "uas_fisika_xi_ruteng_v1";
+let appState = {
+  kisiStatus: {}, // { 1: 0|1|2, ... } (0=Belum, 1=Sedang, 2=Sudah Latihan)
+  quizResults: {}, // { 1: { correct: true/false, userAns: ... } }
+  currentFilter: "all",
+  activeTopic: 1,
+  wrongOnlyMode: false
+};
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      appState = { ...appState, ...parsed };
+    }
+  } catch (e) { console.warn("Gagal memuat state:", e); }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  } catch (e) { console.warn("Gagal menyimpan state:", e); }
+  updateAllProgressUI();
+}
+
+function renderMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+// ============================================================================
+// NAVIGATION
+// ============================================================================
+function switchTab(tabId, btnEl) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+  document.getElementById(tabId).classList.add("active");
+  if (btnEl) btnEl.classList.add("active");
+
+  if (tabId === "tab-fokus") renderReadinessDashboard();
+  renderMath();
+}
+
+function jumpToTopic(tp, qNo) {
+  appState.activeTopic = tp;
+  const modBtn = document.querySelectorAll(".nav-tab")[1];
+  switchTab("tab-modul", modBtn);
+  renderModule(tp);
+}
+
+function jumpToQuestion(qNo) {
+  const quizBtn = document.querySelectorAll(".nav-tab")[2];
+  switchTab("tab-latihan", quizBtn);
+  document.getElementById("quiz-tp-filter").value = "all";
+  document.getElementById("quiz-type-filter").value = "all";
+  appState.wrongOnlyMode = false;
+  document.getElementById("btn-wrong-only").classList.remove("btn-danger");
+  renderQuizList();
+  setTimeout(() => {
+    const el = document.getElementById("q-card-" + qNo);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, 100);
+}
+
+// ============================================================================
+// TAB 1: KISI-KISI & PROGRESS
+// ============================================================================
+const TP_NAMES = {
+  1: "TP 1: Hukum Newton",
+  2: "TP 2: Rotasi & Kesetimbangan",
+  3: "TP 3: Fluida Statis & Dinamis",
+  4: "TP 4: Gelombang Mekanik",
+  5: "TP 5: Gelombang Bunyi"
+};
+
+function setKisiFilter(filter, btn) {
+  appState.currentFilter = filter;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderKisiTable();
+}
+
+function updateItemStatus(no, val) {
+  appState.kisiStatus[no] = parseInt(val, 10);
+  saveState();
+  renderKisiTable();
+}
+
+function updateAllProgressUI() {
+  let doneCount = 0;
+  let totalPoints = 0;
+  KISI_DATA.forEach(item => {
+    const st = appState.kisiStatus[item.no] || 0;
+    if (st === 2) doneCount++;
+    totalPoints += st;
+  });
+  const pct = Math.round((totalPoints / (KISI_DATA.length * 2)) * 100);
+  document.getElementById("overall-percent-text").textContent = `${pct}% (${doneCount}/40 Selesai)`;
+  document.getElementById("overall-progress-fill").style.width = `${pct}%`;
+
+  const tpContainer = document.getElementById("tp-summary-cards");
+  tpContainer.innerHTML = "";
+  [1, 2, 3, 4, 5].forEach(tp => {
+    const items = KISI_DATA.filter(i => i.tp === tp);
+    const pts = items.reduce((acc, i) => acc + (appState.kisiStatus[i.no] || 0), 0);
+    const tpPct = Math.round((pts / (items.length * 2)) * 100);
+    const doneTp = items.filter(i => (appState.kisiStatus[i.no] || 0) === 2).length;
+    tpContainer.innerHTML += `
+      <div class="tp-stat-card">
+        <h4>${TP_NAMES[tp]}</h4>
+        <p>${doneTp} dari ${items.length} indikator tuntas (${tpPct}%)</p>
+        <div class="mini-bar-bg"><div class="mini-bar-fill" style="width:${tpPct}%"></div></div>
+      </div>
+    `;
+  });
+
+  const wrongCount = Object.values(appState.quizResults).filter(r => r && r.correct === false).length;
+  document.getElementById("wrong-count-badge").textContent = wrongCount;
+  const answeredCount = Object.keys(appState.quizResults).length;
+  const correctCount = Object.values(appState.quizResults).filter(r => r && r.correct === true).length;
+  document.getElementById("quiz-score-summary").textContent = `Benar: ${correctCount} | Dijawab: ${answeredCount} / 40`;
+}
+
+function renderKisiTable() {
+  const tbody = document.getElementById("kisi-table-body");
+  const tpFilter = document.getElementById("filter-tp-select").value;
+  tbody.innerHTML = "";
+
+  const filtered = KISI_DATA.filter(item => {
+    const st = appState.kisiStatus[item.no] || 0;
+    if (appState.currentFilter === "unfinished" && st === 2) return false;
+    if (appState.currentFilter === "done" && st !== 2) return false;
+    if (tpFilter !== "all" && item.tp !== parseInt(tpFilter, 10)) return false;
+    return true;
+  });
+
+  filtered.forEach(item => {
+    const st = appState.kisiStatus[item.no] || 0;
+    const bentukBadge = item.bentuk === "PG" ? "badge-pg" : (item.bentuk === "PGK" ? "badge-pgk" : "badge-bs");
+    const sulitBadge = item.sulit === "Mudah" ? "badge-mudah" : (item.sulit === "Sedang" ? "badge-sedang" : "badge-sulit");
+
+    tbody.innerHTML += `
+      <tr>
+        <td><strong>#${item.no}</strong></td>
+        <td>
+          <span class="badge badge-tp">TP ${item.tp}</span><br>
+          <strong style="font-size:0.88rem;">${item.materi}</strong>
+        </td>
+        <td>
+          <div>${item.indikator}</div>
+          <div style="font-size:0.8rem; color:var(--text-muted); margin-top:3px;">Konteks: <em>${item.stimulus}</em></div>
+        </td>
+        <td>
+          <span class="badge ${bentukBadge}">${item.bentuk} (${item.level})</span>
+          <span class="badge ${sulitBadge}" style="margin-top:4px;">${item.sulit}</span>
+        </td>
+        <td>
+          <select class="status-select status-${st}" onchange="updateItemStatus(${item.no}, this.value)">
+            <option value="0" ${st === 0 ? "selected" : ""}>Belum Dipelajari</option>
+            <option value="1" ${st === 1 ? "selected" : ""}>Sedang Dipahami</option>
+            <option value="2" ${st === 2 ? "selected" : ""}>Sudah Latihan</option>
+          </select>
+        </td>
+        <td>
+          <button class="btn btn-outline btn-sm" onclick="jumpToTopic(${item.tp}, ${item.no})" style="margin-bottom:4px; width:100%;">Materi</button>
+          <button class="btn btn-primary btn-sm" onclick="jumpToQuestion(${item.no})" style="width:100%;">Soal #${item.no}</button>
+        </td>
+      </tr>
+    `;
+  });
+}
+
+// ============================================================================
+// TAB 2: MODUL BELAJAR TERPANDU
+// ============================================================================
+function renderTopicPills() {
+  const container = document.getElementById("topic-pills");
+  container.innerHTML = "";
+  [1, 2, 3, 4, 5].forEach(tp => {
+    const activeClass = appState.activeTopic === tp ? "active" : "";
+    container.innerHTML += `<button class="topic-pill ${activeClass}" onclick="renderModule(${tp})">${TP_NAMES[tp]}</button>`;
+  });
+}
+
+function renderModule(tp) {
+  appState.activeTopic = tp;
+  renderTopicPills();
+  const mod = MODULES_DATA[tp];
+  const area = document.getElementById("module-content-area");
+
+  let formulasHTML = mod.formulas.map(f => `
+    <div class="formula-box">
+      <div style="font-weight:700; color:var(--accent);">${f.name}</div>
+      <div class="formula-math">${f.math}</div>
+      ${f.math2 ? `<div class="formula-math">${f.math2}</div>` : ""}
+      <div style="font-size:0.88rem; color:var(--text-muted);">${f.desc}</div>
+      <div class="trap-alert"><strong>Perhatian & Jebakan Umum:</strong> ${f.trap}</div>
+    </div>
+  `).join("");
+
+  let examplesHTML = mod.examples.map((ex, idx) => `
+    <div class="example-card">
+      <span class="badge badge-tp" style="margin-bottom:8px;">Contoh ${idx + 1} • ${ex.level}</span>
+      <p style="font-weight:600; margin-bottom:10px;">${ex.question}</p>
+      <button class="btn btn-outline btn-sm" onclick="toggleExampleStep(${tp}, ${idx}, this)">Tampilkan Langkah Penyelesaian</button>
+      <div class="example-steps" id="ex-step-${tp}-${idx}">
+        <div class="step-row"><span class="step-label">1. Diketahui:</span> ${ex.diketahui}</div>
+        <div class="step-row"><span class="step-label">2. Ditanya:</span> ${ex.ditanya}</div>
+        <div class="step-row"><span class="step-label">3. Strategi & Rumus:</span> ${ex.strategi}</div>
+        <div class="step-row"><span class="step-label">4. Perhitungan:</span> ${ex.perhitungan}</div>
+        <div class="step-row"><span class="step-label">5. Makna Hasil:</span> ${ex.makna}</div>
+      </div>
+    </div>
+  `).join("");
+
+  let summaryHTML = mod.summary.map(s => `<li>${s}</li>`).join("");
+
+  area.innerHTML = `
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">${mod.title}</h2>
+        <p style="font-size:0.88rem; color:var(--primary); font-weight:600;">Mencakup ${mod.covers}</p>
+      </div>
+      <button class="btn btn-primary" onclick="goToTopicQuiz(${tp})">Lanjut Latihan Soal TP ${tp} →</button>
+    </div>
+
+    <div class="module-block concept">
+      <h3>A. Inti Konsep & Makna Fisis</h3>
+      <div>${mod.concept}</div>
+    </div>
+
+    <div class="module-block formula">
+      <h3>B. Rumus Utama, Satuan SI & Kapan Dipakai</h3>
+      ${formulasHTML}
+    </div>
+
+    <div class="module-block example">
+      <h3>C. Contoh Soal Terbimbing (Bertahap)</h3>
+      ${examplesHTML}
+    </div>
+
+    <div class="module-block summary">
+      <h3>D. Ringkasan Cepat / Poin Kunci Hafalan</h3>
+      <div class="summary-box">
+        <ul>${summaryHTML}</ul>
+      </div>
+    </div>
+  `;
+  renderMath();
+}
+
+function toggleExampleStep(tp, idx, btn) {
+  const el = document.getElementById(`ex-step-${tp}-${idx}`);
+  el.classList.toggle("open");
+  btn.textContent = el.classList.contains("open") ? "Sembunyikan Penyelesaian" : "Tampilkan Langkah Penyelesaian";
+  renderMath();
+}
+
+function goToTopicQuiz(tp) {
+  const quizBtn = document.querySelectorAll(".nav-tab")[2];
+  switchTab("tab-latihan", quizBtn);
+  document.getElementById("quiz-tp-filter").value = String(tp);
+  document.getElementById("quiz-type-filter").value = "all";
+  appState.wrongOnlyMode = false;
+  document.getElementById("btn-wrong-only").classList.remove("btn-danger");
+  renderQuizList();
+}
+
+// ============================================================================
+// TAB 3: LATIHAN SOAL INTERAKTIF
+// ============================================================================
+function toggleWrongOnly() {
+  appState.wrongOnlyMode = !appState.wrongOnlyMode;
+  const btn = document.getElementById("btn-wrong-only");
+  if (appState.wrongOnlyMode) btn.classList.add("btn-danger");
+  else btn.classList.remove("btn-danger");
+  renderQuizList();
+}
+
+function applyQuizFilter() {
+  renderQuizList();
+}
+
+function renderQuizList() {
+  const tpVal = document.getElementById("quiz-tp-filter").value;
+  const typeVal = document.getElementById("quiz-type-filter").value;
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+
+  const list = QUESTIONS_DATA.filter(q => {
+    if (tpVal !== "all" && q.tp !== parseInt(tpVal, 10)) return false;
+    if (typeVal !== "all" && q.bentuk !== typeVal) return false;
+    if (appState.wrongOnlyMode) {
+      const res = appState.quizResults[q.no];
+      if (!res || res.correct !== false) return false;
+    }
+    return true;
+  });
+
+  if (list.length === 0) {
+    container.innerHTML = `<div class="card"><p style="text-align:center; color:var(--text-muted);">Tidak ada soal yang sesuai filter saat ini.</p></div>`;
+    return;
+  }
+
+  list.forEach(q => {
+    const meta = KISI_DATA.find(k => k.no === q.no);
+    const savedRes = appState.quizResults[q.no];
+    const bentukLabel = q.bentuk === "PG" ? "Pilihan Ganda" : (q.bentuk === "PGK" ? "PG Kompleks (Pilih Semua yang Benar)" : "Benar–Salah");
+    const bentukBadge = q.bentuk === "PG" ? "badge-pg" : (q.bentuk === "PGK" ? "badge-pgk" : "badge-bs");
+    const sulitBadge = q.sulit === "Mudah" ? "badge-mudah" : (q.sulit === "Sedang" ? "badge-sedang" : "badge-sulit");
+
+    let inputHTML = "";
+    if (q.bentuk === "PG") {
+      const letters = ["A", "B", "C", "D", "E"];
+      inputHTML = `<div class="options-list" id="opts-${q.no}">` + q.options.map((opt, idx) => {
+        let cls = "option-item";
+        let checked = "";
+        if (savedRes) {
+          if (idx === q.answer) cls += " correct";
+          else if (savedRes.userAns === idx) cls += " wrong";
+          if (savedRes.userAns === idx) checked = "checked";
+        }
+        return `
+          <label class="${cls}">
+            <input type="radio" name="q-${q.no}" value="${idx}" ${checked} style="margin-top:4px;">
+            <span><strong>${letters[idx]}.</strong> ${opt}</span>
+          </label>
+        `;
+      }).join("") + `</div>`;
+    } else if (q.bentuk === "PGK") {
+      inputHTML = `<div class="options-list" id="opts-${q.no}">` + q.options.map((opt, idx) => {
+        let cls = "option-item";
+        let checked = "";
+        if (savedRes && Array.isArray(savedRes.userAns)) {
+          if (savedRes.userAns.includes(idx)) checked = "checked";
+          if (q.answers.includes(idx)) cls += " correct";
+          else if (savedRes.userAns.includes(idx)) cls += " wrong";
+        }
+        return `
+          <label class="${cls}">
+            <input type="checkbox" name="q-${q.no}" value="${idx}" ${checked} style="margin-top:4px;">
+            <span>${opt}</span>
+          </label>
+        `;
+      }).join("") + `</div>`;
+    } else if (q.bentuk === "BS") {
+      inputHTML = `
+        <table class="bs-table" id="opts-${q.no}">
+          <thead>
+            <tr>
+              <th style="text-align:left;">Pernyataan</th>
+              <th>Benar</th>
+              <th>Salah</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${q.statements.map((st, idx) => {
+              const uVal = savedRes && Array.isArray(savedRes.userAns) ? savedRes.userAns[idx] : null;
+              let rowStyle = "";
+              if (savedRes) {
+                rowStyle = (uVal === st.correct) ? "background:#dcfce7;" : "background:#fee2e2;";
+              }
+              return `
+                <tr style="${rowStyle}">
+                  <td>${st.text}</td>
+                  <td class="bs-radio-cell"><input type="radio" name="q-${q.no}-s-${idx}" value="true" ${uVal === true ? "checked" : ""}></td>
+                  <td class="bs-radio-cell"><input type="radio" name="q-${q.no}-s-${idx}" value="false" ${uVal === false ? "checked" : ""}></td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    const expDisplay = savedRes ? "block" : "none";
+    const statusBanner = savedRes
+      ? (savedRes.correct
+          ? `<div style="color:var(--success); font-weight:700; margin-bottom:6px;">✓ Jawaban Tepat! Indikator #${q.no} otomatis ditandai 'Sudah Latihan'.</div>`
+          : `<div style="color:var(--danger); font-weight:700; margin-bottom:6px;">✗ Belum Tepat. Pelajari pembahasan di bawah dan coba ulangi!</div>`)
+      : "";
+
+    const diagramHTML = renderQuestionDiagram(q);
+
+    container.innerHTML += `
+      <div class="question-card" id="q-card-${q.no}">
+        <div class="q-meta">
+          <strong style="font-size:1.05rem;">Soal #${q.no}</strong>
+          <span class="badge badge-tp">TP ${q.tp}: ${meta.materi}</span>
+          <span class="badge ${bentukBadge}">${bentukLabel}</span>
+          <span class="badge ${sulitBadge}">${q.sulit} (${meta.level})</span>
+        </div>
+        <div class="q-text">${q.text}</div>
+        ${diagramHTML}
+        ${inputHTML}
+
+        <div class="hint-box" id="hint-${q.no}">
+          <strong>Petunjuk Rumus / Konsep:</strong> ${q.hint}
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-primary" onclick="checkAnswer(${q.no})">Periksa Jawaban</button>
+          <button class="btn btn-outline" onclick="toggleHint(${q.no})">Lihat Petunjuk (Hint)</button>
+        </div>
+
+        <div class="explanation-box" id="exp-${q.no}" style="display:${expDisplay};">
+          ${statusBanner}
+          <div><strong>Pembahasan Bertahap:</strong> ${q.explanation}</div>
+        </div>
+      </div>
+    `;
+  });
+
+  renderMath();
+}
+
+function toggleHint(no) {
+  const el = document.getElementById("hint-" + no);
+  el.style.display = el.style.display === "block" ? "none" : "block";
+  renderMath();
+}
+
+function checkAnswer(no) {
+  const q = QUESTIONS_DATA.find(item => item.no === no);
+  if (!q) return;
+
+  let isCorrect = false;
+  let userAns = null;
+
+  if (q.bentuk === "PG") {
+    const selected = document.querySelector(`input[name="q-${no}"]:checked`);
+    if (!selected) {
+      showToast("Pilih salah satu opsi jawaban terlebih dahulu.");
+      return;
+    }
+    userAns = parseInt(selected.value, 10);
+    isCorrect = (userAns === q.answer);
+  } else if (q.bentuk === "PGK") {
+    const checked = Array.from(document.querySelectorAll(`input[name="q-${no}"]:checked`)).map(el => parseInt(el.value, 10));
+    if (checked.length === 0) {
+      showToast("Pilih minimal satu pernyataan yang benar.");
+      return;
+    }
+    userAns = checked.sort((a, b) => a - b);
+    const key = [...q.answers].sort((a, b) => a - b);
+    isCorrect = JSON.stringify(userAns) === JSON.stringify(key);
+  } else if (q.bentuk === "BS") {
+    userAns = [];
+    for (let i = 0; i < q.statements.length; i++) {
+      const sel = document.querySelector(`input[name="q-${no}-s-${i}"]:checked`);
+      if (!sel) {
+        showToast("Lengkapi pilihan Benar atau Salah untuk semua pernyataan.");
+        return;
+      }
+      userAns.push(sel.value === "true");
+    }
+    isCorrect = q.statements.every((st, idx) => st.correct === userAns[idx]);
+  }
+
+  appState.quizResults[no] = { correct: isCorrect, userAns };
+  if (isCorrect) {
+    appState.kisiStatus[no] = 2;
+  } else if ((appState.kisiStatus[no] || 0) === 0) {
+    appState.kisiStatus[no] = 1;
+  }
+
+  saveState();
+  renderKisiTable();
+  renderQuizList();
+  showToast(isCorrect ? `Soal #${no} benar!` : `Pembahasan soal #${no} telah ditampilkan.`);
+}
+
+function toggleDiagramVisibility(no, btn) {
+  const stage = document.getElementById("diag-stage-" + no);
+  if (!stage) return;
+  stage.classList.toggle("hidden-img");
+  const isHidden = stage.classList.contains("hidden-img");
+  btn.textContent = isHidden ? "Tampilkan Gambar" : "Sembunyikan Gambar";
+}
+
+function toggleDiagramZoom(no, btn) {
+  const stage = document.getElementById("diag-stage-" + no);
+  if (!stage) return;
+  stage.classList.remove("hidden-img");
+  stage.classList.toggle("expanded");
+  const isExpanded = stage.classList.contains("expanded");
+  btn.textContent = isExpanded ? "Ukuran Normal" : "Perbesar Gambar";
+}
+
+// ============================================================================
+// GENERATOR DIAGRAM SVG FISIKA PER SOAL (SELURUH 40 SOAL)
+// ============================================================================
+function renderQuestionDiagram(q) {
+  const meta = KISI_DATA.find(k => k.no === q.no);
+  const caption = meta ? `${meta.stimulus} (${meta.materi})` : `Ilustrasi Soal #${q.no}`;
+  const svgBody = buildSvgScene(q.no, meta);
+
+  return `
+    <div class="q-diagram-box">
+      <div class="q-diagram-header">
+        <span>Diagram Visual: ${caption}</span>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:0.75rem;" onclick="toggleDiagramZoom(${q.no}, this)">Perbesar Gambar</button>
+          <button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:0.75rem;" onclick="toggleDiagramVisibility(${q.no}, this)">Sembunyikan Gambar</button>
+        </div>
+      </div>
+      <div class="q-diagram-stage" id="diag-stage-${q.no}">
+        <svg viewBox="0 0 520 210" role="img" aria-label="Diagram fisika soal nomor ${q.no}">
+          <defs>
+            <marker id="arrowBlue-${q.no}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e40af" />
+            </marker>
+            <marker id="arrowRed-${q.no}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+            </marker>
+            <marker id="arrowTeal-${q.no}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488" />
+            </marker>
+          </defs>
+          ${svgBody}
+        </svg>
+      </div>
+    </div>
+  `;
+}
+
+function buildSvgScene(no, meta) {
+  const m = (id) => `url(#${id}-${no})`;
+
+  // 1. Bus Trans Flores mengerem mendadak (Hukum I Newton)
+  if (no === 1) {
+    return `
+      <line x1="20" y1="175" x2="500" y2="175" stroke="#334155" stroke-width="3" />
+      <rect x="110" y="75" width="270" height="80" rx="14" fill="#dbeafe" stroke="#1e40af" stroke-width="2.5" />
+      <rect x="325" y="86" width="42" height="32" rx="4" fill="#ffffff" stroke="#1e40af" stroke-width="1.8" />
+      <circle cx="165" cy="158" r="17" fill="#1e293b" />
+      <circle cx="330" cy="158" r="17" fill="#1e293b" />
+      <circle cx="245" cy="105" r="11" fill="#0d9488" />
+      <line x1="245" y1="116" x2="245" y2="142" stroke="#0d9488" stroke-width="3" />
+      <line x1="245" y1="105" x2="305" y2="105" stroke="#dc2626" stroke-width="2.5" marker-end="${m("arrowRed")}" />
+      <text x="275" y="96" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">Inersia (terdorong maju)</text>
+      <line x1="395" y1="162" x2="355" y2="162" stroke="#1e40af" stroke-width="2.5" marker-end="${m("arrowBlue")}" />
+      <text x="435" y="156" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">Rem (a ke kiri)</text>
+    `;
+  }
+
+  // 2. Peti sayur di bidang datar kasar (Hukum II Newton)
+  if (no === 2) {
+    return `
+      <line x1="30" y1="165" x2="490" y2="165" stroke="#334155" stroke-width="3" />
+      <path d="M40 165 L52 175 M64 165 L76 175 M88 165 L100 175 M112 165 L124 175 M136 165 L148 175 M160 165 L172 175 M184 165 L196 175 M208 165 L220 175 M232 165 L244 175 M256 165 L268 175 M280 165 L292 175 M304 165 L316 175 M328 165 L340 175 M352 165 L364 175 M376 165 L388 175 M400 165 L412 175 M424 165 L436 175 M448 165 L460 175" stroke="#94a3b8" stroke-width="2" />
+      <rect x="200" y="105" width="90" height="60" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+      <text x="245" y="140" font-size="13" font-weight="700" fill="#92400e" text-anchor="middle">m = 25 kg</text>
+      <line x1="290" y1="135" x2="395" y2="135" stroke="#1e40af" stroke-width="2.8" marker-end="${m("arrowBlue")}" />
+      <text x="350" y="124" font-size="12" font-weight="700" fill="#1e40af" text-anchor="middle">F = 125 N</text>
+      <line x1="200" y1="156" x2="120" y2="156" stroke="#dc2626" stroke-width="2.5" marker-end="${m("arrowRed")}" />
+      <text x="145" y="148" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">fk (μk = 0,3)</text>
+      <line x1="245" y1="105" x2="245" y2="48" stroke="#0d9488" stroke-width="2.2" marker-end="${m("arrowTeal")}" />
+      <text x="255" y="60" font-size="12" font-weight="700" fill="#0d9488">N</text>
+    `;
+  }
+
+  // 3. Lift hotel (gaya normal / berat semu)
+  if (no === 3) {
+    return `
+      <rect x="150" y="25" width="170" height="165" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2.5" />
+      <line x1="235" y1="5" x2="235" y2="25" stroke="#1e293b" stroke-width="4" />
+      <rect x="195" y="168" width="80" height="12" rx="3" fill="#94a3b8" />
+      <circle cx="235" cy="95" r="12" fill="#1e40af" />
+      <line x1="235" y1="107" x2="235" y2="145" stroke="#1e40af" stroke-width="3.5" />
+      <line x1="235" y1="168" x2="235" y2="122" stroke="#0d9488" stroke-width="2.5" marker-end="${m("arrowTeal")}" />
+      <text x="248" y="145" font-size="12" font-weight="700" fill="#0d9488">N</text>
+      <line x1="210" y1="125" x2="210" y2="165" stroke="#dc2626" stroke-width="2.2" marker-end="${m("arrowRed")}" />
+      <text x="195" y="152" font-size="11" font-weight="700" fill="#dc2626" text-anchor="end">w = mg</text>
+      <line x1="365" y1="150" x2="365" y2="55" stroke="#1e40af" stroke-width="2.5" marker-end="${m("arrowBlue")}" />
+      <text x="380" y="85" font-size="11" font-weight="700" fill="#1e40af">Gerak turun</text>
+      <text x="380" y="102" font-size="11" font-weight="700" fill="#dc2626">Diperlambat (a ↑)</text>
+    `;
+  }
+
+  // 4. Analogi translasi - rotasi
+  if (no === 4) {
+    return `
+      <rect x="45" y="45" width="180" height="120" rx="10" fill="#eff6ff" stroke="#1e40af" stroke-width="2" />
+      <text x="135" y="72" font-size="13" font-weight="700" fill="#1e40af" text-anchor="middle">TRANSLASI</text>
+      <text x="135" y="100" font-size="12" fill="#0f172a" text-anchor="middle">Massa: m (kelembaman)</text>
+      <text x="135" y="125" font-size="12" fill="#0f172a" text-anchor="middle">Gaya: F = m · a</text>
+      <line x1="235" y1="105" x2="285" y2="105" stroke="#0d9488" stroke-width="3" marker-end="${m("arrowTeal")}" />
+      <rect x="295" y="45" width="180" height="120" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" />
+      <text x="385" y="72" font-size="13" font-weight="700" fill="#0d9488" text-anchor="middle">ROTASI</text>
+      <text x="385" y="100" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Momen Inersia: I (?)</text>
+      <text x="385" y="125" font-size="12" fill="#0f172a" text-anchor="middle">Torsi: τ = I · α</text>
+    `;
+  }
+
+  // 5. Kunci pas petani dengan sudut
+  if (no === 5) {
+    return `
+      <circle cx="120" cy="125" r="16" fill="#cbd5e1" stroke="#334155" stroke-width="2.5" />
+      <circle cx="120" cy="125" r="6" fill="#0f172a" />
+      <text x="120" y="162" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Poros (Mur)</text>
+      <line x1="120" y1="125" x2="330" y2="125" stroke="#475569" stroke-width="10" stroke-linecap="round" />
+      <line x1="120" y1="148" x2="330" y2="148" stroke="#0d9488" stroke-width="2" stroke-dasharray="4,3" />
+      <text x="225" y="165" font-size="12" font-weight="700" fill="#0d9488" text-anchor="middle">r = 40 cm = 0,4 m</text>
+      <line x1="330" y1="125" x2="415" y2="55" stroke="#dc2626" stroke-width="2.8" marker-end="${m("arrowRed")}" />
+      <line x1="330" y1="125" x2="430" y2="125" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3" />
+      <path d="M370 125 A 40 40 0 0 0 361 99" fill="none" stroke="#1e40af" stroke-width="2" />
+      <text x="382" y="114" font-size="11" font-weight="700" fill="#1e40af">30°</text>
+      <text x="425" y="48" font-size="12" font-weight="700" fill="#dc2626">F = 50 N</text>
+    `;
+  }
+
+  // 6. Batang homogen momen inersia & torsi
+  if (no === 6) {
+    return `
+      <line x1="90" y1="115" x2="430" y2="115" stroke="#334155" stroke-width="10" stroke-linecap="round" />
+      <circle cx="260" cy="115" r="8" fill="#1e40af" />
+      <line x1="260" y1="35" x2="260" y2="180" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4" />
+      <path d="M230 70 A 45 20 0 1 1 290 70" fill="none" stroke="#0d9488" stroke-width="2.5" marker-end="${m("arrowTeal")}" />
+      <text x="260" y="46" font-size="12" font-weight="700" fill="#0d9488" text-anchor="middle">Στ = 1,5 N·m ; I = 0,25 kg·m²</text>
+      <text x="260" y="196" font-size="12" font-weight="700" fill="#1e40af" text-anchor="middle">Tentukan percepatan sudut α</text>
+    `;
+  }
+
+  // 7. Silinder menggelinding pada bidang miring
+  if (no === 7) {
+    return `
+      <polygon points="70,175 450,175 70,55" fill="#f1f5f9" stroke="#334155" stroke-width="2.5" />
+      <line x1="70" y1="55" x2="70" y2="175" stroke="#0d9488" stroke-width="2" stroke-dasharray="4,3" />
+      <text x="58" y="120" font-size="12" font-weight="700" fill="#0d9488" text-anchor="end">h = 3 m</text>
+      <circle cx="155" cy="70" r="20" fill="#dbeafe" stroke="#1e40af" stroke-width="2.5" />
+      <circle cx="155" cy="70" r="4" fill="#1e40af" />
+      <text x="182" y="64" font-size="11" font-weight="700" fill="#1e40af">Silinder pejal (k = 1/2)</text>
+      <line x1="340" y1="156" x2="430" y2="156" stroke="#dc2626" stroke-width="2.5" marker-end="${m("arrowRed")}" />
+      <text x="385" y="144" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">v = ?</text>
+    `;
+  }
+
+  // 8. Jungkat-jungkit kesetimbangan statis
+  if (no === 8) {
+    return `
+      <polygon points="260,125 230,180 290,180" fill="#94a3b8" stroke="#334155" stroke-width="2" />
+      <line x1="70" y1="125" x2="450" y2="125" stroke="#1e40af" stroke-width="8" stroke-linecap="round" />
+      <rect x="95" y="85" width="45" height="40" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+      <text x="117" y="110" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">w1</text>
+      <rect x="380" y="85" width="45" height="40" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+      <text x="402" y="110" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">w2</text>
+      <text x="260" y="45" font-size="12" font-weight="700" fill="#1e40af" text-anchor="middle">Setimbang Statis: ΣF = 0 dan Στ = 0</text>
+    `;
+  }
+
+  // 9. Jembatan papan di parit kebun
+  if (no === 9) {
+    return `
+      <rect x="110" y="150" width="300" height="40" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
+      <text x="260" y="176" font-size="12" font-weight="700" fill="#0369a1" text-anchor="middle">Parit Kebun</text>
+      <polygon points="120,150 105,130 135,130" fill="#64748b" />
+      <polygon points="400,150 385,130 415,130" fill="#64748b" />
+      <rect x="95" y="120" width="330" height="10" rx="3" fill="#d97706" />
+      <text x="120" y="112" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">NA (A)</text>
+      <text x="400" y="112" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">NB (B)</text>
+      <rect x="175" y="75" width="36" height="45" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+      <text x="193" y="102" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">400N</text>
+      <text x="260" y="146" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Panjang = 4 m • wpapan = 200 N</text>
+    `;
+  }
+
+  // 10. Papan berbentuk L (koordinat)
+  if (no === 10) {
+    return `
+      <line x1="70" y1="180" x2="450" y2="180" stroke="#334155" stroke-width="2" marker-end="${m("arrowBlue")}" />
+      <line x1="70" y1="180" x2="70" y2="20" stroke="#334155" stroke-width="2" marker-end="${m("arrowBlue")}" />
+      <rect x="70" y="50" width="45" height="130" fill="#dbeafe" stroke="#1e40af" stroke-width="2" />
+      <rect x="115" y="135" width="90" height="45" fill="#ccfbf1" stroke="#0d9488" stroke-width="2" />
+      <text x="92" y="118" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">A1</text>
+      <text x="160" y="162" font-size="11" font-weight="700" fill="#0d9488" text-anchor="middle">A2</text>
+      <text x="235" y="70" font-size="12" font-weight="700" fill="#0f172a">Bagian 1: x ∈ [0,2], y ∈ [0,6]</text>
+      <text x="235" y="92" font-size="12" font-weight="700" fill="#0f172a">Bagian 2: x ∈ [2,6], y ∈ [0,2]</text>
+      <text x="235" y="114" font-size="12" font-weight="700" fill="#dc2626">Cari absis titik berat (x0)</text>
+    `;
+  }
+
+  // 11. Segitiga siku-siku koordinat
+  if (no === 11) {
+    return `
+      <line x1="70" y1="175" x2="440" y2="175" stroke="#334155" stroke-width="2" marker-end="${m("arrowBlue")}" />
+      <line x1="70" y1="175" x2="70" y2="20" stroke="#334155" stroke-width="2" marker-end="${m("arrowBlue")}" />
+      <polygon points="70,175 230,175 70,55" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+      <circle cx="123" cy="135" r="5" fill="#dc2626" />
+      <text x="135" y="132" font-size="12" font-weight="700" fill="#dc2626">(x0, y0)</text>
+      <text x="150" y="193" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Alas = 6 cm</text>
+      <text x="58" y="115" font-size="11" font-weight="700" fill="#0f172a" text-anchor="end">Tinggi = 9 cm</text>
+    `;
+  }
+
+  // 12. Penyelam di perairan NTT (tekanan hidrostatis)
+  if (no === 12) {
+    return `
+      <rect x="40" y="55" width="440" height="135" fill="#bae6fd" stroke="#0284c7" stroke-width="2" />
+      <line x1="40" y1="55" x2="480" y2="55" stroke="#0369a1" stroke-width="3" />
+      <text x="65" y="46" font-size="11" font-weight="700" fill="#0369a1">Permukaan Laut (ρ = 1.020 kg/m³)</text>
+      <line x1="140" y1="55" x2="140" y2="145" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" />
+      <text x="150" y="105" font-size="12" font-weight="700" fill="#dc2626">h = 15 m</text>
+      <ellipse cx="260" cy="145" rx="28" ry="12" fill="#f59e0b" stroke="#92400e" stroke-width="2" />
+      <circle cx="288" cy="142" r="9" fill="#fef3c7" stroke="#92400e" stroke-width="2" />
+      <text x="275" y="172" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Penyelam → Ph = ρgh</text>
+    `;
+  }
+
+  // 13. Dongkrak hidrolik (Hukum Pascal)
+  if (no === 13) {
+    return `
+      <path d="M100 95 L100 175 L400 175 L400 75 L310 75 L310 140 L190 140 L190 95 Z" fill="#e0f2fe" stroke="#1e40af" stroke-width="2.5" />
+      <rect x="95" y="85" width="100" height="12" fill="#475569" />
+      <rect x="305" y="65" width="100" height="12" fill="#475569" />
+      <line x1="145" y1="35" x2="145" y2="82" stroke="#0d9488" stroke-width="2.8" marker-end="${m("arrowTeal")}" />
+      <text x="145" y="25" font-size="12" font-weight="700" fill="#0d9488" text-anchor="middle">F1 (A1 = 20 cm²)</text>
+      <rect x="315" y="25" width="80" height="35" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+      <text x="355" y="47" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">15.000 N (A2=500)</text>
+    `;
+  }
+
+  // 14. Balok kayu di sungai (Archimedes - bagian muncul)
+  if (no === 14) {
+    return `
+      <rect x="40" y="105" width="440" height="80" fill="#bae6fd" stroke="#0284c7" stroke-width="2" />
+      <line x1="40" y1="105" x2="480" y2="105" stroke="#0284c7" stroke-width="3" />
+      <rect x="200" y="80" width="120" height="25" fill="#fde68a" stroke="#d97706" stroke-width="2" />
+      <rect x="200" y="105" width="120" height="55" fill="#fcd34d" stroke="#d97706" stroke-width="2" />
+      <text x="260" y="97" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">Bagian Muncul (?)</text>
+      <text x="260" y="136" font-size="11" font-weight="700" fill="#78350f" text-anchor="middle">Tercelaup (ρk/ρa)</text>
+    `;
+  }
+
+  // 15. Penimbangan batu sungai di udara dan air
+  if (no === 15) {
+    return `
+      <rect x="65" y="40" width="170" height="140" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2" />
+      <text x="150" y="64" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Di Udara</text>
+      <circle cx="150" cy="120" r="24" fill="#94a3b8" stroke="#334155" stroke-width="2" />
+      <text x="150" y="164" font-size="12" font-weight="700" fill="#1e40af" text-anchor="middle">w_u = 30 N</text>
+      <rect x="285" y="40" width="170" height="140" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+      <text x="370" y="64" font-size="12" font-weight="700" fill="#0369a1" text-anchor="middle">Di Air</text>
+      <circle cx="370" cy="120" r="24" fill="#94a3b8" stroke="#334155" stroke-width="2" />
+      <text x="370" y="164" font-size="12" font-weight="700" fill="#0d9488" text-anchor="middle">w_a = 20 N → FA = 10 N</text>
+    `;
+  }
+
+  // 16. Pipa U air - minyak
+  if (no === 16) {
+    return `
+      <path d="M130 50 L130 170 L330 170 L330 50" fill="none" stroke="#334155" stroke-width="4" />
+      <path d="M134 90 L134 166 L326 166 L326 110 L134 110" fill="#7dd3fc" opacity="0.65" />
+      <rect x="132" y="65" width="34" height="45" fill="#fde047" opacity="0.85" />
+      <line x1="90" y1="65" x2="128" y2="65" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="3,2" />
+      <line x1="90" y1="110" x2="365" y2="110" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3,2" />
+      <text x="372" y="92" font-size="11" font-weight="700" fill="#dc2626">Δh = ?</text>
+      <text x="149" y="92" font-size="10" font-weight="700" fill="#854d0e" text-anchor="middle">Minyak</text>
+      <text x="230" y="145" font-size="12" font-weight="700" fill="#0369a1" text-anchor="middle">Air (1 g/cm³)</text>
+    `;
+  }
+
+  // 17. Selang irigasi mengisi wadah (debit)
+  if (no === 17) {
+    return `
+      <path d="M90 45 Q170 45 190 95" fill="none" stroke="#0d9488" stroke-width="8" stroke-linecap="round" />
+      <line x1="190" y1="95" x2="190" y2="145" stroke="#38bdf8" stroke-width="5" stroke-dasharray="6,4" />
+      <rect x="145" y="110" width="130" height="70" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+      <text x="210" y="150" font-size="12" font-weight="700" fill="#0369a1" text-anchor="middle">V = 600 L</text>
+      <text x="345" y="85" font-size="12" font-weight="700" fill="#0d9488">Q = 2,5 L/s</text>
+      <text x="345" y="108" font-size="12" font-weight="700" fill="#1e40af">t = V / Q = ?</text>
+    `;
+  }
+
+  // 18. Persamaan kontinuitas (pipa menyempit)
+  if (no === 18) {
+    return `
+      <polygon points="60,65 240,65 380,90 380,130 240,155 60,155" fill="#e0f2fe" stroke="#1e40af" stroke-width="2.5" />
+      <line x1="95" y1="110" x2="185" y2="110" stroke="#1e40af" stroke-width="2.5" marker-end="${m("arrowBlue")}" />
+      <text x="140" y="98" font-size="12" font-weight="700" fill="#1e40af" text-anchor="middle">d1 = 6 cm, v1 = 2 m/s</text>
+      <line x1="295" y1="110" x2="365" y2="110" stroke="#dc2626" stroke-width="2.8" marker-end="${m("arrowRed")}" />
+      <text x="330" y="180" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">d2 = 3 cm, v2 = ?</text>
+    `;
+  }
+
+  // 19. Tangki air bocor (Torricelli)
+  if (no === 19) {
+    return `
+      <rect x="80" y="35" width="110" height="145" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+      <line x1="80" y1="50" x2="190" y2="50" stroke="#0284c7" stroke-width="2.5" />
+      <line x1="80" y1="180" x2="460" y2="180" stroke="#334155" stroke-width="3" />
+      <path d="M190 135 Q280 140 340 180" fill="none" stroke="#0284c7" stroke-width="3.5" />
+      <text x="135" y="95" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">h1 = 2,4 m</text>
+      <text x="135" y="160" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">h2 = 0,8 m</text>
+      <text x="275" y="198" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">Jangkauan X = 2√(h1·h2)</text>
+    `;
+  }
+
+  // 20. Pipa mendatar menyempit (Bernoulli)
+  if (no === 20) {
+    return `
+      <polygon points="50,60 220,60 360,88 360,132 220,160 50,160" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5" />
+      <text x="135" y="92" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">P1 = 80 kPa, v1 = 2 m/s</text>
+      <text x="305" y="114" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">v2 = 6 m/s, P2 = ?</text>
+      <text x="260" y="188" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Pipa Mendatar: P1 + ½ρv1² = P2 + ½ρv2²</text>
+    `;
+  }
+
+  // 21. Gelombang transversal pada tali
+  if (no === 21) {
+    return `
+      <line x1="40" y1="110" x2="480" y2="110" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4" />
+      <path d="M50 110 Q95 45 140 110 T230 110 T320 110 T410 110" fill="none" stroke="#1e40af" stroke-width="3.5" />
+      <line x1="95" y1="110" x2="95" y2="52" stroke="#dc2626" stroke-width="2" marker-end="${m("arrowRed")}" />
+      <text x="105" y="72" font-size="11" font-weight="700" fill="#dc2626">Getar ↑↓</text>
+      <line x1="360" y1="155" x2="440" y2="155" stroke="#0d9488" stroke-width="2.5" marker-end="${m("arrowTeal")}" />
+      <text x="400" y="175" font-size="11" font-weight="700" fill="#0d9488" text-anchor="middle">Rambat →</text>
+    `;
+  }
+
+  // 22. Persamaan simpangan gelombang berjalan
+  if (no === 22) {
+    return `
+      <rect x="65" y="38" width="390" height="135" rx="10" fill="#eff6ff" stroke="#1e40af" stroke-width="2" />
+      <text x="260" y="72" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">y = 0,05 sin(12πt - 3πx)</text>
+      <text x="260" y="106" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">ω = 12π rad/s  •  k = 3π m⁻¹</text>
+      <text x="260" y="138" font-size="13" font-weight="700" fill="#0d9488" text-anchor="middle">Cepat rambat: v = ω / k = ?</text>
+    `;
+  }
+
+  // 23. Pembiasan gelombang laut (dangkal ke dalam)
+  if (no === 23) {
+    return `
+      <rect x="40" y="40" width="220" height="140" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+      <rect x="260" y="40" width="220" height="140" fill="#7dd3fc" stroke="#0284c7" stroke-width="2" />
+      <line x1="260" y1="40" x2="260" y2="180" stroke="#1e293b" stroke-width="2.5" stroke-dasharray="5,3" />
+      <text x="150" y="65" font-size="12" font-weight="700" fill="#0369a1" text-anchor="middle">Dangkal (v1, λ1)</text>
+      <text x="370" y="65" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">Dalam (v2, λ2)</text>
+      <path d="M80 110 Q115 80 150 110 T220 110" fill="none" stroke="#1e40af" stroke-width="3" />
+      <path d="M275 110 Q320 75 365 110 T455 110" fill="none" stroke="#dc2626" stroke-width="3" />
+      <text x="260" y="198" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Frekuensi f tetap • λ membesar seiring v membesar</text>
+    `;
+  }
+
+  // 24. Taraf intensitas pada jarak berbeda
+  if (no === 24) {
+    return `
+      <rect x="60" y="80" width="60" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+      <text x="90" y="114" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">Mesin</text>
+      <circle cx="210" cy="110" r="8" fill="#1e40af" />
+      <text x="210" y="140" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">r1 = 3 m (85 dB)</text>
+      <circle cx="430" cy="110" r="8" fill="#dc2626" />
+      <text x="430" y="140" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">r2 = 30 m (? dB)</text>
+      <line x1="120" y1="110" x2="420" y2="110" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3" />
+    `;
+  }
+
+  // 25. Sistem katrol dua karung beras (PGK)
+  if (no === 25) {
+    return `
+      <line x1="120" y1="30" x2="400" y2="30" stroke="#334155" stroke-width="4" />
+      <line x1="260" y1="30" x2="260" y2="65" stroke="#334155" stroke-width="3" />
+      <circle cx="260" cy="80" r="22" fill="#e2e8f0" stroke="#1e40af" stroke-width="2.5" />
+      <line x1="238" y1="80" x2="238" y2="125" stroke="#0f172a" stroke-width="2.5" />
+      <line x1="282" y1="80" x2="282" y2="135" stroke="#0f172a" stroke-width="2.5" />
+      <rect x="212" y="125" width="52" height="45" rx="6" fill="#dbeafe" stroke="#1e40af" stroke-width="2" />
+      <text x="238" y="152" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">m1 = 6kg</text>
+      <rect x="258" y="135" width="52" height="40" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+      <text x="284" y="160" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">m2 = 4kg</text>
+    `;
+  }
+
+  // 26. Penari berputar kekekalan momentum sudut (PGK)
+  if (no === 26) {
+    return `
+      <line x1="150" y1="30" x2="150" y2="180" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4" />
+      <circle cx="150" cy="70" r="10" fill="#1e40af" />
+      <line x1="150" y1="80" x2="150" y2="135" stroke="#1e40af" stroke-width="3" />
+      <line x1="95" y1="95" x2="205" y2="95" stroke="#0d9488" stroke-width="3" />
+      <text x="150" y="168" font-size="11" font-weight="700" fill="#0d9488" text-anchor="middle">Tangan Terentang (I besar)</text>
+      <line x1="360" y1="30" x2="360" y2="180" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4" />
+      <circle cx="360" cy="70" r="10" fill="#dc2626" />
+      <line x1="360" y1="80" x2="360" y2="135" stroke="#dc2626" stroke-width="3" />
+      <path d="M335 95 L385 95" stroke="#dc2626" stroke-width="3" />
+      <text x="360" y="168" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">Tangan Dilipat (I kecil → ω besar)</text>
+    `;
+  }
+
+  // 27. Rumah adat Mbaru Niang (stabilitas & kesetimbangan)
+  if (no === 27) {
+    return `
+      <line x1="90" y1="180" x2="430" y2="180" stroke="#334155" stroke-width="3" />
+      <polygon points="260,30 140,180 380,180" fill="#fef3c7" stroke="#92400e" stroke-width="2.5" />
+      <line x1="260" y1="30" x2="260" y2="180" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" />
+      <circle cx="260" cy="135" r="6" fill="#dc2626" />
+      <text x="272" y="138" font-size="11" font-weight="700" fill="#dc2626">Titik Berat Rendah</text>
+      <text x="260" y="198" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Mbaru Niang: Alas Lebar & Simetris = Stabilitas Tinggi</text>
+    `;
+  }
+
+  // 28. Pipa kapiler air dan raksa (PGK)
+  if (no === 28) {
+    return `
+      <rect x="60" y="120" width="400" height="65" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" />
+      <rect x="145" y="55" width="24" height="105" fill="none" stroke="#334155" stroke-width="2.5" />
+      <rect x="147" y="80" width="20" height="80" fill="#38bdf8" />
+      <text x="157" y="45" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">Air (Naik)</text>
+      <rect x="345" y="55" width="24" height="105" fill="none" stroke="#334155" stroke-width="2.5" />
+      <rect x="347" y="135" width="20" height="25" fill="#94a3b8" />
+      <text x="357" y="45" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">Raksa (Turun)</text>
+    `;
+  }
+
+  // 29. Sayap pesawat & penyemprot (Bernoulli PGK)
+  if (no === 29) {
+    return `
+      <path d="M90 115 Q220 65 410 105 Q260 128 90 115 Z" fill="#dbeafe" stroke="#1e40af" stroke-width="2.5" />
+      <text x="250" y="75" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">Udara Cepat → Tekanan Rendah</text>
+      <text x="250" y="148" font-size="11" font-weight="700" fill="#0d9488" text-anchor="middle">Udara Lambat → Tekanan Tinggi → Gaya Angkat ↑</text>
+      <line x1="250" y1="130" x2="250" y2="95" stroke="#0d9488" stroke-width="2.5" marker-end="${m("arrowTeal")}" />
+    `;
+  }
+
+  // 30. Fenomena gelombang (PGK)
+  if (no === 30) {
+    return `
+      <rect x="55" y="45" width="410" height="125" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+      <text x="260" y="74" font-size="13" font-weight="700" fill="#1e40af" text-anchor="middle">Fenomena Gelombang Mekanik</text>
+      <text x="260" y="102" font-size="12" fill="#0f172a" text-anchor="middle">Difraksi (celah) • Interferensi (superposisi) • Dispersi (penguraian)</text>
+      <text x="260" y="132" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">Polarisasi: HANYA pada gelombang transversal</text>
+    `;
+  }
+
+  // 31. Ambulans melintas Efek Doppler (PGK)
+  if (no === 31) {
+    return `
+      <line x1="30" y1="165" x2="490" y2="165" stroke="#334155" stroke-width="2.5" />
+      <rect x="130" y="105" width="110" height="45" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5" />
+      <text x="185" y="132" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">AMBULANS (fs)</text>
+      <line x1="245" y1="127" x2="310" y2="127" stroke="#dc2626" stroke-width="2.5" marker-end="${m("arrowRed")}" />
+      <circle cx="385" cy="120" r="10" fill="#1e40af" />
+      <line x1="385" y1="130" x2="385" y2="163" stroke="#1e40af" stroke-width="3" />
+      <text x="385" y="96" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">Pengamat Diam</text>
+    `;
+  }
+
+  // 32. Cepat rambat bunyi di berbagai medium (PGK)
+  if (no === 32) {
+    return `
+      <rect x="70" y="55" width="80" height="110" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+      <text x="110" y="80" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">Baja</text>
+      <text x="110" y="115" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">5.960 m/s</text>
+      <rect x="220" y="80" width="80" height="85" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+      <text x="260" y="102" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">Air</text>
+      <text x="260" y="130" font-size="12" font-weight="700" fill="#0284c7" text-anchor="middle">1.480 m/s</text>
+      <rect x="370" y="115" width="80" height="50" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+      <text x="410" y="135" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">Udara</text>
+      <text x="410" y="154" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">343 m/s</text>
+    `;
+  }
+
+  // 33. Sumur timba - dinamika katrol bermassa (BS)
+  if (no === 33) {
+    return `
+      <rect x="140" y="140" width="240" height="45" fill="#bae6fd" stroke="#0284c7" stroke-width="2" />
+      <circle cx="260" cy="65" r="24" fill="#dbeafe" stroke="#1e40af" stroke-width="2.5" />
+      <text x="260" y="69" font-size="10" font-weight="700" fill="#1e40af" text-anchor="middle">M, R</text>
+      <line x1="284" y1="65" x2="284" y2="120" stroke="#334155" stroke-width="2.5" />
+      <rect x="266" y="120" width="36" height="30" rx="4" fill="#d97706" />
+      <text x="284" y="139" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">Timba</text>
+    `;
+  }
+
+  // 34. Posisi titik tumpu pikulan di Pasar Ruteng (BS)
+  if (no === 34) {
+    return `
+      <line x1="80" y1="115" x2="440" y2="115" stroke="#78350f" stroke-width="8" stroke-linecap="round" />
+      <rect x="75" y="120" width="44" height="42" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+      <text x="97" y="146" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">12 kg</text>
+      <rect x="400" y="120" width="44" height="38" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+      <text x="422" y="144" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">8 kg</text>
+      <polygon points="224,115 208,155 240,155" fill="#1e40af" />
+      <text x="224" y="175" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">Bahu (Tumpu)</text>
+      <text x="260" y="65" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Panjang Pikulan = 1,5 m</text>
+    `;
+  }
+
+  // 35. Gaya apung pada perahu nelayan (BS)
+  if (no === 35) {
+    return `
+      <rect x="40" y="110" width="440" height="75" fill="#bae6fd" stroke="#0284c7" stroke-width="2" />
+      <path d="M160 95 L360 95 L335 130 L185 130 Z" fill="#fef3c7" stroke="#92400e" stroke-width="2.5" />
+      <line x1="260" y1="130" x2="260" y2="172" stroke="#0d9488" stroke-width="2.5" marker-end="${m("arrowTeal")}" />
+      <text x="272" y="155" font-size="11" font-weight="700" fill="#0d9488">FA (Gaya Apung)</text>
+      <line x1="220" y1="60" x2="220" y2="95" stroke="#dc2626" stroke-width="2.2" marker-end="${m("arrowRed")}" />
+      <text x="210" y="75" font-size="11" font-weight="700" fill="#dc2626" text-anchor="end">w total</text>
+    `;
+  }
+
+  // 36. Tabel hubungan tekanan dan kedalaman (BS)
+  if (no === 36) {
+    return `
+      <rect x="65" y="45" width="390" height="125" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2" />
+      <text x="260" y="72" font-size="12" font-weight="700" fill="#1e40af" text-anchor="middle">Data Percobaan Tekanan Hidrostatis (g = 10 m/s²)</text>
+      <text x="260" y="102" font-size="12" fill="#0f172a" text-anchor="middle">h = 0,5 m → 4.000 Pa  |  h = 1,0 m → 8.000 Pa  |  h = 1,5 m → 12.000 Pa</text>
+      <text x="260" y="136" font-size="12" font-weight="700" fill="#0d9488" text-anchor="middle">Evaluasi: ρ zat cair dan prediksi pada h = 2,5 m</text>
+    `;
+  }
+
+  // 37. Dua pipa berhubungan air bersih desa (BS)
+  if (no === 37) {
+    return `
+      <polygon points="50,60 220,60 350,88 350,132 220,160 50,160" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+      <text x="135" y="114" font-size="12" font-weight="700" fill="#0369a1" text-anchor="middle">Pipa A (40 cm²)</text>
+      <text x="300" y="114" font-size="12" font-weight="700" fill="#1e40af" text-anchor="middle">Pipa B (10 cm²)</text>
+      <text x="260" y="188" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Evaluasi Debit Q, Kelajuan v, dan Tekanan P</text>
+    `;
+  }
+
+  // 38. Besaran-besaran gelombang mekanik (BS)
+  if (no === 38) {
+    return `
+      <line x1="45" y1="110" x2="475" y2="110" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4" />
+      <path d="M60 110 Q110 50 160 110 T260 110 T360 110 T460 110" fill="none" stroke="#1e40af" stroke-width="3" />
+      <line x1="110" y1="42" x2="210" y2="42" stroke="#0d9488" stroke-width="2" />
+      <text x="160" y="34" font-size="11" font-weight="700" fill="#0d9488" text-anchor="middle">Puncak ke Puncak = λ (0,6 m)</text>
+      <text x="260" y="185" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Frekuensi f = 5 Hz • Evaluasi Periode T, Cepat Rambat v, & Jarak Puncak–Lembah</text>
+    `;
+  }
+
+  // 39. Ambulans mendekati dan menjauhi (BS)
+  if (no === 39) {
+    return `
+      <line x1="35" y1="145" x2="485" y2="145" stroke="#334155" stroke-width="2.5" />
+      <rect x="215" y="100" width="90" height="36" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+      <text x="260" y="122" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">fs = 700 Hz</text>
+      <line x1="195" y1="118" x2="115" y2="118" stroke="#1e40af" stroke-width="2.2" marker-end="${m("arrowBlue")}" />
+      <text x="115" y="102" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">Mendekat</text>
+      <line x1="325" y1="118" x2="405" y2="118" stroke="#0d9488" stroke-width="2.2" marker-end="${m("arrowTeal")}" />
+      <text x="405" y="102" font-size="11" font-weight="700" fill="#0d9488" text-anchor="middle">Menjauh</text>
+    `;
+  }
+
+  // 40. Pengeras suara di pasar (intensitas & taraf intensitas BS)
+  if (no === 40) {
+    return `
+      <polygon points="85,105 135,75 135,135" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+      <path d="M150 85 A 30 30 0 0 1 150 125" fill="none" stroke="#1e40af" stroke-width="2" />
+      <path d="M162 72 A 48 48 0 0 1 162 138" fill="none" stroke="#0d9488" stroke-width="2" />
+      <text x="275" y="75" font-size="12" font-weight="700" fill="#0f172a">I = 10⁻⁵ W/m² pada r = 5 m</text>
+      <text x="275" y="102" font-size="11" font-weight="700" fill="#1e40af">Evaluasi: TI (1 sumber), TI (10 sumber), & I pada r = 10 m</text>
+    `;
+  }
+
+  return `<text x="260" y="110" font-size="12" fill="#475569" text-anchor="middle">Diagram Fisika</text>`;
+}
+
+// ============================================================================
+// TAB 4: TIMER & READINESS DASHBOARD
+// ============================================================================
+let timerSeconds = 25 * 60;
+let timerInterval = null;
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60).toString().padStart(2, "0");
+  const s = (sec % 60).toString().padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function startTimer() {
+  if (timerInterval) return;
+  document.getElementById("timer-status").textContent = "Sesi fokus sedang berjalan...";
+  timerInterval = setInterval(() => {
+    if (timerSeconds > 0) {
+      timerSeconds--;
+      document.getElementById("timer-display").textContent = formatTime(timerSeconds);
+    } else {
+      pauseTimer();
+      document.getElementById("timer-status").textContent = "Waktu selesai! Evaluasi hasil belajarmu.";
+      showToast("Waktu sesi fokus telah selesai!");
+    }
+  }, 1000);
+}
+
+function pauseTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  document.getElementById("timer-status").textContent = "Timer dijeda.";
+}
+
+function resetTimer(minutes) {
+  pauseTimer();
+  timerSeconds = minutes * 60;
+  document.getElementById("timer-display").textContent = formatTime(timerSeconds);
+  document.getElementById("timer-status").textContent = `Timer diatur ke ${minutes} menit.`;
+}
+
+function renderReadinessDashboard() {
+  const reportEl = document.getElementById("readiness-report");
+  const prioEl = document.getElementById("priority-list");
+
+  let tpStats = [1, 2, 3, 4, 5].map(tp => {
+    const items = KISI_DATA.filter(i => i.tp === tp);
+    const done = items.filter(i => (appState.kisiStatus[i.no] || 0) === 2).length;
+    const answered = items.filter(i => appState.quizResults[i.no]);
+    const correct = answered.filter(i => appState.quizResults[i.no].correct).length;
+    const acc = answered.length > 0 ? Math.round((correct / answered.length) * 100) : 0;
+    return { tp, name: TP_NAMES[tp], total: items.length, done, answered: answered.length, correct, acc };
+  });
+
+  const sortedRec = [...tpStats].sort((a, b) => (a.done / a.total) - (b.done / b.total) || a.acc - b.acc);
+
+  reportEl.innerHTML = `
+    <div style="margin-bottom:12px;">
+      <strong>Rekomendasi Urutan Belajar Berikutnya:</strong>
+      <ol style="padding-left:20px; margin-top:6px; font-size:0.9rem;">
+        ${sortedRec.map(s => `
+          <li style="margin-bottom:5px;">
+            <strong>${s.name}</strong> — Tuntas: ${s.done}/${s.total} indikator | Akurasi Kuis: ${s.answered > 0 ? s.acc + "%" : "Belum dikerjakan"}
+          </li>
+        `).join("")}
+      </ol>
+    </div>
+  `;
+
+  const priorityItems = KISI_DATA.filter(item => {
+    const st = appState.kisiStatus[item.no] || 0;
+    const res = appState.quizResults[item.no];
+    return st < 2 || (res && res.correct === false);
+  });
+
+  if (priorityItems.length === 0) {
+    prioEl.innerHTML = `<p style="color:var(--success); font-weight:700;">Luar biasa! Seluruh 40 indikator kisi-kisi sudah tuntas dan terjawab benar.</p>`;
+  } else {
+    prioEl.innerHTML = `
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        ${priorityItems.slice(0, 12).map(item => {
+          const isWrong = appState.quizResults[item.no] && appState.quizResults[item.no].correct === false;
+          return `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; border:1px solid var(--border); border-radius:8px; background:var(--surface-alt);">
+              <div>
+                <strong>#${item.no} (${item.materi})</strong> — ${item.indikator}
+                ${isWrong ? `<span class="badge badge-sulit" style="margin-left:6px;">Perlu Diulang</span>` : ""}
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="jumpToQuestion(${item.no})">Latih</button>
+            </div>
+          `;
+        }).join("")}
+        ${priorityItems.length > 12 ? `<p style="font-size:0.85rem; color:var(--text-muted);">...dan ${priorityItems.length - 12} indikator lainnya di Tab Peta Kisi-Kisi.</p>` : ""}
+      </div>
+    `;
+  }
+}
+
+// ============================================================================
+// INIT
+// ============================================================================
+window.addEventListener("DOMContentLoaded", () => {
+  loadState();
+  updateAllProgressUI();
+  renderKisiTable();
+  renderModule(appState.activeTopic);
+  renderQuizList();
+  renderReadinessDashboard();
+  setTimeout(renderMath, 300);
+});
+</script>
+</body>
+</html>
